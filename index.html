@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сметное дело в строительстве Республики Казахстан — электронный учебник</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --navy:#152C46;
+  --navy-light:#1F4368;
+  --navy-pale:#33597F;
+  --line-cyan:#8FBBD9;
+  --paper:#FBF8F1;
+  --paper-alt:#F1E9D6;
+  --ink:#21262C;
+  --ink-soft:#52606D;
+  --rule:#CBB994;
+  --seal:#9C3B2E;
+  --seal-pale:#F3E2DD;
+  --gold:#B8862B;
+  --good:#2F6F4E;
+  --good-pale:#E4EFE7;
+  --bad:#9C3B2E;
+  --bad-pale:#F6E4E1;
+  --font-display:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body:'IBM Plex Sans', -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-mono:'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--ink);
+  display:flex;
+  min-height:100vh;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:300px;
+  flex-shrink:0;
+  background:
+    linear-gradient(var(--navy), var(--navy)) ,
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(143,187,217,0.10) 27px 28px),
+    repeating-linear-gradient(90deg, transparent 0 27px, rgba(143,187,217,0.10) 27px 28px);
+  color:#EAF1F7;
+  height:100vh;
+  position:sticky;
+  top:0;
+  overflow-y:auto;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+}
+.sidebar::-webkit-scrollbar{width:8px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--navy-pale); border-radius:4px;}
+
+.brand{
+  padding:28px 24px 18px;
+  border-bottom:1px solid rgba(143,187,217,0.35);
+}
+.brand .eyebrow{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--line-cyan);
+  display:block;
+  margin-bottom:8px;
+}
+.brand h1{
+  font-family:var(--font-display);
+  font-size:23px;
+  line-height:1.25;
+  margin:0 0 10px;
+  font-weight:700;
+}
+.brand .sub{
+  font-size:12.5px;
+  color:#BCD3E5;
+  line-height:1.5;
+}
+
+.nav-list{
+  list-style:none;
+  margin:0;
+  padding:10px 12px;
+  flex:1;
+}
+.nav-list li{margin:2px 0;}
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  text-align:left;
+  background:none;
+  border:none;
+  color:#D7E4EE;
+  font-family:var(--font-body);
+  font-size:13.5px;
+  padding:9px 10px;
+  border-radius:4px;
+  cursor:pointer;
+  line-height:1.35;
+}
+.nav-item:hover{background:rgba(143,187,217,0.14);}
+.nav-item.active{
+  background:rgba(255,255,255,0.95);
+  color:var(--navy);
+  font-weight:600;
+}
+.nav-num{
+  font-family:var(--font-mono);
+  font-size:11px;
+  width:22px;
+  height:22px;
+  flex-shrink:0;
+  border:1px solid rgba(143,187,217,0.55);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.nav-item.active .nav-num{border-color:var(--navy); color:var(--navy);}
+.nav-item.visited .nav-num{background:var(--gold); border-color:var(--gold); color:var(--navy);}
+.nav-item.active.visited .nav-num{background:var(--navy); color:#fff;}
+.nav-divider{
+  margin:10px 10px 6px;
+  padding-top:10px;
+  border-top:1px dashed rgba(143,187,217,0.35);
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--line-cyan);
+}
+
+.progress-block{
+  padding:16px 24px 22px;
+  border-top:1px solid rgba(143,187,217,0.35);
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:#BCD3E5;
+}
+.progress-track{
+  position:relative;
+  height:8px;
+  background:rgba(255,255,255,0.12);
+  border-radius:2px;
+  margin-top:8px;
+  overflow:hidden;
+}
+.progress-fill{
+  position:absolute; left:0; top:0; bottom:0;
+  width:0%;
+  background:var(--gold);
+  transition:width .35s ease;
+}
+
+/* ===== MAIN ===== */
+.main-wrap{
+  flex:1;
+  min-width:0;
+  padding:48px 6vw 90px;
+  display:flex;
+  justify-content:center;
+}
+.main-col{
+  max-width:760px;
+  width:100%;
+}
+.chapter{display:none;}
+.chapter.active{display:block; animation:fadein .25s ease;}
+@keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+.chapter-head{
+  display:flex;
+  align-items:flex-start;
+  gap:20px;
+  margin-bottom:8px;
+  padding-bottom:22px;
+  border-bottom:2px solid var(--ink);
+}
+.stamp{
+  flex-shrink:0;
+  width:64px;height:64px;
+  border-radius:50%;
+  border:2px solid var(--navy);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  transform:rotate(-6deg);
+}
+.stamp::before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1px dashed var(--navy-pale);
+  border-radius:50%;
+}
+.stamp span{
+  font-family:var(--font-mono);
+  font-weight:600;
+  font-size:22px;
+  color:var(--navy);
+}
+.chapter-head h2{
+  font-family:var(--font-display);
+  font-size:30px;
+  line-height:1.18;
+  margin:4px 0 8px;
+}
+.chapter-eyebrow{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--seal);
+}
+.chapter-abstract{
+  font-style:italic;
+  color:var(--ink-soft);
+  font-size:15px;
+  margin:14px 0 28px;
+  padding-left:16px;
+  border-left:3px solid var(--rule);
+}
+
+.chapter h3{
+  font-family:var(--font-display);
+  font-size:21px;
+  margin:34px 0 12px;
+  color:var(--navy);
+}
+.chapter h4{
+  font-family:var(--font-display);
+  font-size:17px;
+  margin:24px 0 8px;
+  color:var(--navy-light);
+}
+.chapter p{
+  font-size:16.5px;
+  line-height:1.72;
+  margin:0 0 16px;
+}
+.chapter ul, .chapter ol{
+  font-size:16.5px;
+  line-height:1.65;
+  margin:0 0 18px;
+  padding-left:22px;
+}
+.chapter li{margin-bottom:7px;}
+.term{font-weight:600; border-bottom:1.5px solid var(--gold);}
+code.doc, span.doc{
+  font-family:var(--font-mono);
+  font-size:0.92em;
+  background:var(--paper-alt);
+  padding:1px 5px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+
+.callout{
+  background:var(--seal-pale);
+  border-left:4px solid var(--seal);
+  padding:14px 18px;
+  margin:20px 0;
+  border-radius:2px;
+}
+.callout .callout-label{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--seal);
+  display:block;
+  margin-bottom:6px;
+  font-weight:600;
+}
+.callout p{margin-bottom:0;}
+
+.note{
+  background:#EFF3F6;
+  border-left:4px solid var(--navy-pale);
+  padding:14px 18px;
+  margin:20px 0;
+  border-radius:2px;
+}
+.note .callout-label{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--navy-light);
+  display:block;
+  margin-bottom:6px;
+  font-weight:600;
+}
+.note p{margin-bottom:0;}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0 26px;
+  font-size:14.5px;
+}
+table caption{
+  text-align:left;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:var(--ink-soft);
+  margin-bottom:6px;
+  letter-spacing:.02em;
+}
+thead th{
+  background:var(--navy);
+  color:#fff;
+  font-weight:600;
+  text-align:left;
+  padding:9px 11px;
+  font-size:13px;
+}
+tbody td, tbody th{
+  padding:8px 11px;
+  border-bottom:1px solid var(--rule);
+  text-align:left;
+}
+tbody tr:nth-child(even){background:var(--paper-alt);}
+td.num, th.num{font-family:var(--font-mono); text-align:right; white-space:nowrap;}
+tfoot td{
+  font-weight:700;
+  border-top:2px solid var(--ink);
+  font-family:var(--font-mono);
+}
+
+.worked-example{
+  border:1.5px solid var(--rule);
+  border-radius:6px;
+  padding:20px 22px;
+  margin:22px 0;
+  background:#fff;
+}
+.worked-example > .we-label{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:600;
+  display:block;
+  margin-bottom:10px;
+}
+
+/* quiz */
+.quiz{
+  margin-top:36px;
+  padding:22px 24px;
+  background:var(--paper-alt);
+  border-radius:8px;
+}
+.quiz-title{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--navy);
+  font-weight:700;
+  margin-bottom:14px;
+}
+.q{margin-bottom:18px; padding-bottom:14px; border-bottom:1px dashed var(--rule);}
+.q:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
+.q-text{font-weight:600; margin-bottom:8px; font-size:15.5px;}
+.q label{
+  display:block;
+  font-size:15px;
+  padding:7px 10px;
+  border-radius:5px;
+  cursor:pointer;
+  margin-bottom:4px;
+  border:1px solid transparent;
+}
+.q label:hover{background:rgba(0,0,0,0.04);}
+.q label.correct-pick{background:var(--good-pale); border-color:var(--good); font-weight:600;}
+.q label.wrong-pick{background:var(--bad-pale); border-color:var(--bad);}
+.q label input{margin-right:8px;}
+.q-feedback{font-size:13.5px; margin-top:4px; font-style:italic; color:var(--ink-soft);}
+
+.chapter-nav{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  margin-top:44px;
+  padding-top:18px;
+  border-top:1px solid var(--rule);
+}
+.chapter-nav button{
+  font-family:var(--font-body);
+  font-size:14px;
+  background:var(--navy);
+  color:#fff;
+  border:none;
+  padding:11px 18px;
+  border-radius:5px;
+  cursor:pointer;
+}
+.chapter-nav button:hover{background:var(--navy-light);}
+.chapter-nav button.ghost{background:transparent; color:var(--navy); border:1.5px solid var(--navy);}
+.chapter-nav button.ghost:hover{background:var(--paper-alt);}
+.chapter-nav button:disabled{opacity:.35; cursor:default;}
+
+/* glossary */
+.gloss-item{margin-bottom:14px; padding-bottom:12px; border-bottom:1px dashed var(--rule);}
+.gloss-term{font-family:var(--font-display); font-weight:700; color:var(--navy); font-size:16px;}
+.gloss-def{font-size:15px; line-height:1.6; margin-top:3px;}
+
+/* mobile */
+@media (max-width:880px){
+  body{flex-direction:column;}
+  .sidebar{
+    width:100%;
+    height:auto;
+    position:relative;
+    flex-direction:row;
+    overflow-x:auto;
+    align-items:stretch;
+  }
+  .brand{flex-shrink:0; border-bottom:none; border-right:1px solid rgba(143,187,217,0.35); width:220px;}
+  .nav-list{display:flex; flex-direction:row; flex:0 0 auto; padding:14px 10px;}
+  .nav-list li{margin:0 4px;}
+  .nav-item{white-space:nowrap;}
+  .nav-divider{display:none;}
+  .progress-block{display:none;}
+  .main-wrap{padding:30px 5vw 70px;}
+  .chapter-head{gap:14px;}
+  .stamp{width:50px;height:50px;}
+  .stamp span{font-size:17px;}
+  .chapter-head h2{font-size:23px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="sidebar" aria-label="Навигация по главам учебника">
+  <div class="brand">
+    <span class="eyebrow">Электронный учебник · РК</span>
+    <h1>Сметное дело в&nbsp;строительстве</h1>
+    <div class="sub">Методика и нормативная база ценообразования в строительстве Республики Казахстан</div>
+  </div>
+  <ul class="nav-list" id="navList"></ul>
+  <div class="progress-block">
+    <div>Изучено разделов: <span id="progressText">0 / 0</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</nav>
+
+<div class="main-wrap">
+  <div class="main-col" id="mainCol">
+
+    <!-- ============ INTRO ============ -->
+    <section class="chapter" data-title="Как пользоваться учебником" id="intro">
+      <div class="chapter-head">
+        <div class="stamp"><span>•</span></div>
+        <div>
+          <span class="chapter-eyebrow">Вводный раздел</span>
+          <h2>Как пользоваться этим учебником</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Сметное дело — это язык, на котором инвестиционно-строительный проект говорит о деньгах. Чтобы прочитать смету, нужно понимать не только арифметику, но и нормативную логику, стоящую за каждой строкой.</p>
+
+      <p>Этот электронный учебник предназначен для студентов колледжей и вузов Казахстана, изучающих экономику строительства, сметное дело и ценообразование. Он систематизирует базовые понятия профессии сметчика, действующую нормативную базу Республики Казахстан и практические приёмы составления сметной документации — от локальной сметы до сводного сметного расчёта.</p>
+
+      <p>Материал разбит на одиннадцать глав, глоссарий терминов и перечень нормативных документов. Пользуйтесь меню слева: клик по названию главы открывает её содержимое, изученные главы отмечаются золотой меткой, а индикатор внизу меню показывает общий прогресс. В конце каждой главы есть короткий блок самопроверки — выберите вариант ответа, и система сразу подскажет, верно ли вы рассуждаете.</p>
+
+      <div class="note">
+        <span class="callout-label">О достоверности нормативных данных</span>
+        <p>Сметное нормирование в Казахстане — живая, регулярно обновляемая система: Комитет по делам строительства и ЖКХ Министерства промышленности и строительства РК (МПС РК) несколько раз в год вводит изменения в сметно-нормативную базу, актуализирует уровень цен и сборники расценок. В учебнике приведены наименования и номера документов, действующие на момент его подготовки (2026 год), а также описаны принципы, которые остаются устойчивыми при любых обновлениях. Перед практическим применением всегда проверяйте действующую редакцию нормативных документов на портале Комитета по делам строительства и ЖКХ, в справочно-правовых системах («Әділет», «Параграф», «Закон.kz») или в актуальной версии используемой сметной программы.</p>
+      </div>
+
+      <h3>Что вы будете изучать</h3>
+      <ul>
+        <li><span class="term">Главы 1–3</span> — что такое сметное дело, на каких нормативных документах оно держится в РК и какие виды сметной документации существуют;</li>
+        <li><span class="term">Главы 4–5</span> — методы расчёта сметной стоимости и её внутренняя структура (прямые затраты, накладные расходы, прибыль, налоги);</li>
+        <li><span class="term">Главы 6–8</span> — практика составления локальной сметы и сводного сметного расчёта, формирование договорной цены и приёмка работ;</li>
+        <li><span class="term">Главы 9–11</span> — программные комплексы сметчика, государственная экспертиза и текущая реформа ценообразования в строительстве;</li>
+        <li><span class="term">Модули 1–4</span> — 40 дополнительных тем для углублённого изучения: от истории ценообразования до BIM-технологий и управления стоимостью на всех стадиях жизненного цикла объекта.</li>
+      </ul>
+
+      <div class="chapter-nav">
+        <button class="ghost" disabled>← Назад</button>
+        <button onclick="go(1,'intro')">Начать изучение: Глава 1 →</button>
+      </div>
+    </section>
+
+    <!-- ============ CH1 ============ -->
+    <section class="chapter" data-title="Сметное дело как профессия" id="ch1">
+      <div class="chapter-head">
+        <div class="stamp"><span>1</span></div>
+        <div>
+          <span class="chapter-eyebrow">Глава 1</span>
+          <h2>Сметное дело как профессия и научная дисциплина</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Прежде чем считать — нужно понять, что именно и для кого мы считаем.</p>
+
+      <h3>1.1. Что такое сметное дело</h3>
+      <p><span class="term">Сметное дело</span> — это область экономики строительства, изучающая методы определения сметной стоимости строительства: совокупности денежных средств, необходимых для возведения, реконструкции, капитального и текущего ремонта объекта в соответствии с проектными решениями. Результатом сметного дела является <span class="term">сметная документация</span> — комплект расчётов и таблиц, которые переводят проектные чертежи и объёмы работ в денежное выражение.</p>
+      <p>Специалиста, который выполняет эти расчёты, называют <span class="term">инженером-сметчиком</span>. Его работа находится на стыке трёх областей: технологии строительного производства (нужно понимать, из каких операций состоит работа), нормирования (нужно знать, сколько ресурсов расходуется на единицу работы по действующим нормам) и экономики (нужно правильно учесть все составляющие цены — от стоимости кирпича до налога на добавленную стоимость).</p>
+
+      <h3>1.2. Зачем нужна смета</h3>
+      <p>Смета решает несколько практических задач одновременно:</p>
+      <ul>
+        <li>обосновывает объём инвестиций на стадии проектирования и помогает банку, инвестору или бюджету принять решение о финансировании проекта;</li>
+        <li>служит базой для проведения закупок: на основе сметы заказчика подрядчики формируют свои предложения (оферты) в рамках конкурса;</li>
+        <li>становится основой договорной цены — суммы, зафиксированной в договоре строительного подряда;</li>
+        <li>используется при расчётах между заказчиком и подрядчиком за выполненные объёмы работ и при разрешении споров о стоимости.</li>
+      </ul>
+
+      <h3>1.3. Краткая история сметного нормирования в Казахстане</h3>
+      <p>Система сметного нормирования, действующая сегодня в Казахстане, имеет общие корни с системами других стран ЕАЭС и СНГ — все они выросли из советской нормативной базы. После 1991 года государство перестало директивно устанавливать цены на строительную продукцию, и понятие «ценообразование» в официальной терминологии на время уступило место понятию «система сметных нормативов» — расчётам по нормам расхода ресурсов и справочным ценам.</p>
+      <p>Ключевые этапы развития:</p>
+      <ul>
+        <li><span class="term">До 2001 года</span> — расчёты велись на базе нормативов 1991 года с применением базисно-компенсационного метода: смета считалась в цена 1991 года, а инфляционная разница («дельта») определялась отдельно;</li>
+        <li><span class="term">2001 год</span> — формируется первая национальная сметно-нормативная база Республики Казахстан в уровне цен 2001 года;</li>
+        <li><span class="term">С 2015 года</span> — вводится ресурсно-сметная нормативная база, заменившая устаревший базисно-индексный метод: стоимость работ считается напрямую через расход ресурсов (материалов, машин, труда) в текущих ценах, а не через индексацию старой базы;</li>
+        <li><span class="term">С 2022–2023 годов</span> — действует новая редакция порядка определения сметной стоимости (подробно — в Главе 2), элементные сметные нормы заменяются единичными сметными ценами, с 2022 года начат сбор данных о реальной сдельной оплате труда на стройках для приближения сметных расчётов к рыночным условиям;</li>
+        <li><span class="term">2025–2026 годы</span> — ежегодная актуализация уровня цен, обновление сборников сметных цен на материалы и оборудование, продолжение перехода к более рыночным механизмам ценообразования (см. Главу 11).</li>
+      </ul>
+
+      <div class="note">
+        <span class="callout-label">Важно понимать</span>
+        <p>Все методы расчёта, которые на практике называют «ресурсный», «ресурсно-индексный» или (исторически) «базисно-индексный», в современной казахстанской методологии рассматриваются как разновидности одного и того же ресурсного подхода: стоимость в любом случае выводится из расхода конкретных ресурсов, различается лишь способ перевода их цены в текущий уровень.</p>
+      </div>
+
+      <h3>1.4. Сметчик в инвестиционно-строительном процессе</h3>
+      <p>Сметчик редко работает в одиночку. Его расчёты опираются на исходные данные архитекторов и инженеров-проектировщиков (объёмы конструкций, спецификации оборудования), а результат используют экономисты заказчика, эксперты госэкспертизы, специалисты по закупкам и бухгалтеры подрядной организации. Поэтому от сметчика требуется не только знание норм, но и умение читать рабочую документацию, и базовая грамотность в технологии строительного производства.</p>
+
+      <div class="quiz">
+        <div class="quiz-title">Проверьте себя</div>
+        <div class="q">
+          <p class="q-text">1. Что в первую очередь определяет сметная документация?</p>
+          <label data-correct="false"><input type="radio" name="c1q1">Архитектурно-планировочные решения здания</label>
+          <label data-correct="true"><input type="radio" name="c1q1">Денежное выражение стоимости строительства, рассчитанное по проектным объёмам и действующим нормативам</label>
+          <label data-correct="false"><input type="radio" name="c1q1">Сроки выполнения строительно-монтажных работ по графику</label>
+          <p class="q-feedback" data-right="Верно: смета переводит проектные решения и объёмы работ в денежное выражение." data-wrong="Неверно. Смета — это именно денежное выражение стоимости, рассчитанное на основе проектных объёмов."></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Что произошло в сметном нормировании Казахстана в 2015 году?</p>
+          <label data-correct="false"><input type="radio" name="c1q2">Была отменена государственная экспертиза проектов</label>
+          <label data-correct="true"><input type="radio" name="c1q2">Базисно-индексный метод был заменён ресурсно-сметной нормативной базой</label>
+          <label data-correct="false"><input type="radio" name="c1q2">НДС на строительные работы был впервые введён в смету</label>
+          <p class="q-feedback" data-right="Верно — с 2015 года применяется ресурсно-сметная нормативная база." data-wrong="Неверно. В 2015 году произошёл переход к ресурсно-сметной нормативной базе вместо базисно-индексного метода."></p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'ch1')">← Назад</button>
+        <button onclick="go(1,'ch1')">Глава 2: Нормативно-правовая база →</button>
+      </div>
+    </section>
+
+    <!-- ============ CH2 ============ -->
+    <section class="chapter" data-title="Нормативно-правовая база" id="ch2">
+      <div class="chapter-head">
+        <div class="stamp"><span>2</span></div>
+        <div>
+          <span class="chapter-eyebrow">Глава 2</span>
+          <h2>Нормативно-правовая база сметного нормирования в РК</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Любая цифра в смете должна быть обоснована конкретным нормативным документом — это главное отличие сметы от прикидочной оценки.</p>
+
+      <h3>2.1. Иерархия нормативных документов</h3>
+      <p>Систему регулирования сметного дела в Казахстане можно представить как пирамиду из нескольких уровней.</p>
+      <table>
+        <caption>Уровни нормативного регулирования сметного дела в РК</caption>
+        <thead><tr><th>Уровень</th><th>Документ / орган</th><th>Что регулирует</th></tr></thead>
+        <tbody>
+          <tr><td>Закон</td><td>Закон РК от 16.07.2001 № 242-II «Об архитектурной, градостроительной и строительной деятельности в РК»</td><td>Общие основы строительной деятельности, в том числе нормирование и экспертизу</td></tr>
+          <tr><td>Строительные нормы</td><td><span class="doc">СН РК 1.02-03</span> «Порядок разработки, согласования, утверждения и состав проектно-сметной документации»</td><td>Состав и порядок разработки ПСД, место сметы в проекте</td></tr>
+          <tr><td>Методология ценообразования</td><td><span class="doc">НДЦС РК 8.01-08-2022</span> «Порядок определения сметной стоимости строительства в РК»</td><td>Главный методический документ: состав затрат, методы расчёта, формы документации</td></tr>
+          <tr><td>Сметные нормы и цены</td><td>Сборники ЕСЦ, ЭСН, ССЦ, СЦЭМ, СЦЗТ, СЦПГ, индексы стоимости</td><td>Конкретные нормы расхода ресурсов и текущие цены на них</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.2. Главный документ: НДЦС РК 8.01-08-2022</h3>
+      <p>Центральное место в системе занимает <span class="doc">НДЦС РК 8.01-08-2022</span> «Порядок определения сметной стоимости строительства в Республике Казахстан». Документ введён в действие приказом Комитета по делам строительства и ЖКХ от 01.12.2022 № 223-НҚ с 1 января 2023 года и с тех пор регулярно дополняется (изменения вносились, в частности, приказами от 2023, 2025 годов). Он устанавливает:</p>
+      <ul>
+        <li>состав и структуру сметной стоимости строительства (главы 8–10 документа);</li>
+        <li>правила составления локальных, объектных смет и сводного сметного расчёта;</li>
+        <li>порядок применения укрупнённых показателей стоимости на ранних стадиях проектирования;</li>
+        <li>обязательные формы сметной документации (приложение Г) и методические рекомендации по учёту отдельных видов затрат при приёмке работ (приложение Д).</li>
+      </ul>
+      <p>Разработкой и сопровождением методологии и сборников сметных цен занимается <span class="term">АО «КАЗНИИСА»</span> (Казахский научно-исследовательский и проектный институт строительства и архитектуры), в структуре которого работает Центр ценообразования в строительстве. Утверждает нормативные документы Комитет по делам строительства и жилищно-коммунального хозяйства Министерства промышленности и строительства РК (МПС РК) — этот орган несколько раз менял название и подведомственность (ранее — Министерство индустрии и инфраструктурного развития, МИИР РК), поэтому в более старых документах вы можете встретить прежнее наименование министерства.</p>
+
+      <h3>2.3. Республиканская сметно-нормативная база (РСНБ)</h3>
+      <p>РСНБ — это весь комплекс сборников и методик, по которым считается смета. Удобно делить документы РСНБ на пять функциональных групп.</p>
+      <table>
+        <caption>Группы документов республиканской сметно-нормативной базы</caption>
+        <thead><tr><th>Группа</th><th>Назначение</th><th>Примеры шифров</th></tr></thead>
+        <tbody>
+          <tr><td>Методологические</td><td>Определяют принципы и порядок расчёта</td><td><span class="doc">НДЦС РК 8.01-08</span>, <span class="doc">НДЦС РК 8.04-09</span> (доп. затраты на организацию и управление строительством)</td></tr>
+          <tr><td>Цены на строительно-монтажные работы</td><td>Нормируют стоимость самих работ</td><td><span class="doc">НДЦС РК 8.04-03</span> «Единичные сметные цены на СМР» (сборники по типам объектов)</td></tr>
+          <tr><td>Цены на проектно-изыскательские работы</td><td>Нормируют стоимость проектирования и изысканий</td><td><span class="doc">СЦП РК 8.03-01</span>, <span class="doc">СЦИ РК 8.03-04</span></td></tr>
+          <tr><td>Текущие цены на ресурсы</td><td>Цены на материалы, машины, труд, перевозки</td><td><span class="doc">ССЦ РК 8.04-08</span> (материалы), <span class="doc">ССЦ РК 8.04-09</span> (оборудование), <span class="doc">СЦЭМ РК 8.04-11</span> (машины), <span class="doc">СЦЗТ РК 8.01-13</span> (труд), <span class="doc">СЦПГ РК 8.04-12</span> (перевозки)</td></tr>
+          <tr><td>Индексы и укрупнённые показатели</td><td>Пересчёт между уровнями цен и укрупнённая оценка</td><td><span class="doc">НДЦС РК 8.04-07-2023</span> «Индексы стоимости для строительства», <span class="doc">НДЦС РК 8.02-01-2023</span> «Укрупнённые показатели стоимости»</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <span class="callout-label">Внимание: документы регулярно обновляются</span>
+        <p>Ежегодно (а иногда несколько раз в год) Комитет по делам строительства и ЖКХ вводит новый «уровень цен» — актуализированный комплект сборников. Например, с 1 января 2026 года введён уровень цен 2026 года вместе с новой по умолчанию ставкой НДС 16% (подробнее о составе налогов — в Главе 5). Старые сметы, утверждённые в прежнем уровне цен, сохраняют юридическую силу, но новые расчёты нужно вести по актуальной редакции.</p>
+      </div>
+
+      <h3>2.4. Где искать действующие документы</h3>
+      <p>Полные тексты нормативных документов и сведения об изменениях публикуются на портале Комитета по делам строительства и ЖКХ МПС РК, в информационно-правовых системах («Әділет», «Параграф», zakon.kz), а также воспроизводятся (со справочным статусом) на специализированных сметных порталах. Перед практическим применением документа всегда сверяйтесь с актуальной редакцией.</p>
+
+      <div class="quiz">
+        <div class="quiz-title">Проверьте себя</div>
+        <div class="q">
+          <p class="q-text">1. Какой документ является главным методическим документом по определению сметной стоимости в РК?</p>
+          <label data-correct="false"><input type="radio" name="c2q1">СН РК 1.02-03</label>
+          <label data-correct="true"><input type="radio" name="c2q1">НДЦС РК 8.01-08-2022</label>
+          <label data-correct="false"><input type="radio" name="c2q1">Закон РК № 242-II</label>
+          <p class="q-feedback" data-right="Верно — это центральный методический документ." data-wrong="Неверно. Закон задаёт общие рамки, а методику расчёта определяет НДЦС РК 8.01-08-2022."></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Какая организация отвечает за разработку сборников сметных цен и методологии?</p>
+          <label data-correct="false"><input type="radio" name="c2q2">РГП «Госэкспертиза»</label>
+          <label data-correct="true"><input type="radio" name="c2q2">АО «КАЗНИИСА»</label>
+          <label data-correct="false"><input type="radio" name="c2q2">Министерство финансов РК</label>
+          <p class="q-feedback" data-right="Верно — методологию и сборники цен ведёт КАЗНИИСА." data-wrong="Неверно. Это задача АО «КАЗНИИСА»; Госэкспертиза проверяет готовую документацию, а не разрабатывает нормативы."></p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'ch2')">← Назад</button>
+        <button onclick="go(1,'ch2')">Глава 3: Виды сметной документации →</button>
+      </div>
+    </section>
+
+    <!-- ============ CH3 ============ -->
+    <section class="chapter" data-title="Виды сметной документации" id="ch3">
+      <div class="chapter-head">
+        <div class="stamp"><span>3</span></div>
+        <div>
+          <span class="chapter-eyebrow">Глава 3</span>
+          <h2>Виды и состав сметной документации</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Смета не существует в единственном числе — это иерархия документов разного масштаба, от расценки на одну операцию до стоимости стройки целиком.</p>
+
+      <h3>3.1. Смета заказчика и смета подрядчика</h3>
+      <p>По тому, кто и для какой цели составляет документ, выделяют:</p>
+      <ul>
+        <li><span class="term">смету заказчика</span> — рассчитывается на стадии проектирования по нормативным расценкам и служит основой стартовой (максимальной) цены при закупке строительных работ;</li>
+        <li><span class="term">смету (оферту) подрядчика</span> — коммерческое предложение, которое подрядная организация формирует для участия в конкурсе закупок, отталкиваясь от сметы заказчика, но с учётом собственных расчётов себестоимости;</li>
+        <li><span class="term">акт выполненных работ</span> — документ, фиксирующий фактически выполненный объём и его стоимость для расчётов между сторонами в ходе строительства (подробнее — в Главе 8).</li>
+      </ul>
+
+      <h3>3.2. Иерархия сметной документации по объёму расчёта</h3>
+      <p>По охвату работ сметная документация строится по принципу «от частного к общему»:</p>
+      <table>
+        <caption>Уровни сметной документации</caption>
+        <thead><tr><th>Документ</th><th>Что охватывает</th><th>На основе чего составляется</th></tr></thead>
+        <tbody>
+          <tr><td><span class="term">Локальная смета (расчёт)</span></td><td>Один вид работ или конструктивный элемент в пределах одного объекта (например, устройство фундаментов, отделочные работы)</td><td>Рабочие чертежи, спецификации, ведомости объёмов работ</td></tr>
+          <tr><td><span class="term">Объектная смета (расчёт)</span></td><td>Объект строительства в целом — сумма относящихся к нему локальных смет</td><td>Локальные сметы по объекту</td></tr>
+          <tr><td><span class="term">Сводный сметный расчёт стоимости строительства (ССРСС)</span></td><td>Стройка в целом, включая все объекты, временные здания, прочие затраты, резерв и налоги</td><td>Объектные сметы плюс главы дополнительных затрат (см. Главу 7)</td></tr>
+          <tr><td><span class="term">Сводка затрат</span></td><td>Стройка в целом при наличии нескольких источников финансирования или нескольких пусковых комплексов</td><td>Несколько сводных сметных расчётов</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.3. Ведомость договорной цены (ВДЦ)</h3>
+      <p>При формировании договора подряда применяется <span class="term">ведомость договорной цены (ВДЦ)</span> — документ, который фиксирует согласованные сторонами расценки на виды работ в рамках конкретного договора. ВДЦ заменила ранее использовавшийся <span class="term">каталог единичных договорных расценок (КЕДР)</span>: принцип тот же — закрепить цену за единицу работы на весь период исполнения договора, — но изменилось название и форма документа.</p>
+
+      <h3>3.4. На каких стадиях проекта появляется сметная документация</h3>
+      <ol>
+        <li><span class="term">Предпроектная (инвестиционная) стадия</span> — расчёт стоимости укрупнённым методом, по аналогам или укрупнённым показателям, для технико-экономического обоснования;</li>
+        <li><span class="term">Стадия проектно-сметной документации</span> — детальный расчёт сметной стоимости ресурсным методом по рабочим чертежам — именно этот расчёт проходит государственную экспертизу;</li>
+        <li><span class="term">Стадия закупки и заключения договора</span> — формирование договорной цены на основе сметы заказчика и оферты подрядчика;</li>
+        <li><span class="term">Стадия строительства</span> — ежемесячные акты выполненных работ и итоговые расчёты по факту.</li>
+      </ol>
+
+      <div class="note">
+        <span class="callout-label">Связь с проектной документацией</span>
+        <p>Сметная документация — неотъемлемая часть проектно-сметной документации (ПСД). Порядок её разработки, состав и комплектность для разных стадий проектирования закреплены в <span class="doc">СН РК 1.02-03</span>. Сметчик не работает изолированно: он получает объёмы работ из разделов «Архитектурные решения», «Конструктивные решения», «Инженерные сети» и спецификации оборудования.</p>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-title">Проверьте себя</div>
+        <div class="q">
+          <p class="q-text">1. Что является суммой локальных смет по одному объекту?</p>
+          <label data-correct="true"><input type="radio" name="c3q1">Объектная смета</label>
+          <label data-correct="false"><input type="radio" name="c3q1">Сводка затрат</label>
+          <label data-correct="false"><input type="radio" name="c3q1">Ведомость договорной цены</label>
+          <p class="q-feedback" data-right="Верно — объектная смета объединяет локальные сметы одного объекта." data-wrong="Неверно. Это объектная смета; сводка затрат объединяет несколько сводных расчётов, а не локальных смет."></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Какой документ закрепляет согласованные расценки на весь период действия договора подряда?</p>
+          <label data-correct="false"><input type="radio" name="c3q2">Локальная смета</label>
+          <label data-correct="true"><input type="radio" name="c3q2">Ведомость договорной цены (ВДЦ)</label>
+          <label data-correct="false"><input type="radio" name="c3q2">Акт выполненных работ</label>
+          <p class="q-feedback" data-right="Верно — это функция ВДЦ, преемницы КЕДР." data-wrong="Неверно. Эту функцию выполняет ВДЦ."></p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'ch3')">← Назад</button>
+        <button onclick="go(1,'ch3')">Глава 4: Методы определения стоимости →</button>
+      </div>
+    </section>
+
+    <!-- ============ CH4 ============ -->
+    <section class="chapter" data-title="Методы определения стоимости" id="ch4">
+      <div class="chapter-head">
+        <div class="stamp"><span>4</span></div>
+        <div>
+          <span class="chapter-eyebrow">Глава 4</span>
+          <h2>Методы определения сметной стоимости</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Метод расчёта — это способ ответить на вопрос «откуда взялась эта цифра», а не просто формула умножения.</p>
+
+      <h3>4.1. Ресурсный метод — основа современной методологии</h3>
+      <p><span class="term">Ресурсный метод</span> определяет стоимость работы напрямую: берутся физические объёмы расхода ресурсов (материалов, машино-часов работы техники, человеко-часов труда рабочих) на единицу работы по элементным сметным нормам, и каждый ресурс оценивается в текущих ценах соответствующего сборника (ССЦ, СЦЭМ, СЦЗТ). Результат — прямые затраты в ценах на момент составления сметы, без необходимости пересчитывать устаревшую базу через индексы.</p>
+      <p>Специалисты отрасли отмечают, что на практике различия между «ресурсным», «ресурсно-индексным» и историческим «базисно-индексным» подходами — это различия в технике пересчёта цены ресурса в текущий уровень, а не разные методологии расчёта объёма работ. Поэтому в современной казахстанской терминологии все они объединяются понятием ресурсного метода.</p>
+
+      <h3>4.2. Индексный пересчёт</h3>
+      <p>Там, где нет смысла каждый раз пересчитывать полный ресурсный состав работы (например, при актуализации старой сметы или укрупнённой оценке), применяются <span class="term">индексы стоимости для строительства</span> — коэффициенты, на которые умножается стоимость в базовом уровне цен, чтобы привести её к текущему уровню. Методика их расчёта и сами индексы публикуются в документе <span class="doc">НДЦС РК 8.04-07-2023</span>.</p>
+
+      <h3>4.3. Метод укрупнённых показателей стоимости</h3>
+      <p>На предпроектной стадии, когда рабочих чертежей ещё нет, применяется расчёт по <span class="term">укрупнённым показателям стоимости (УПС)</span> — усреднённой стоимости единицы измерения объекта-аналога (1 м² жилого дома, 1 место в школе, 1 км дороги), приведённой к текущему уровню цен. Это быстрый, но менее точный способ оценки, который используется для технико-экономического обоснования и предварительного бюджетирования; справочник нормативов содержится в <span class="doc">НДЦС РК 8.02-01-2023</span>.</p>
+
+      <table>
+        <caption>Сравнение методов оценки стоимости</caption>
+        <thead><tr><th>Метод</th><th>Когда применяется</th><th>Точность</th><th>Трудоёмкость</th></tr></thead>
+        <tbody>
+          <tr><td>Ресурсный (детальный)</td><td>Рабочая документация, экспертиза, расчёты с подрядчиком</td><td>Высокая</td><td>Высокая</td></tr>
+          <tr><td>Индексный пересчёт</td><td>Актуализация ранее составленных смет</td><td>Средняя</td><td>Низкая</td></tr>
+          <tr><td>Укрупнённые показатели</td><td>Предпроектная стадия, ТЭО</td><td>Невысокая (оценочная)</td><td>Очень низкая</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <span class="callout-label">Историческая справка</span>
+        <p>До 2001 года в Казахстане, как и в других странах СНГ, применялся <span class="term">базисно-компенсационный метод</span>: смета считалась в ценах базового 1991 года, а инфляционная разница («компенсация», иногда называемая «дельтой») определялась отдельным расчётом. Этот метод уже не применяется, но его логика — разделение «базовой» стоимости и «текущей надбавки» — помогает понять происхождение современных индексов пересчёта.</p>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-title">Проверьте себя</div>
+        <div class="q">
+          <p class="q-text">1. На чём базируется ресурсный метод определения стоимости?</p>
+          <label data-correct="false"><input type="radio" name="c4q1">На усреднённой стоимости 1 м² объекта-аналога</label>
+          <label data-correct="true"><input type="radio" name="c4q1">На физическом расходе материалов, машин и труда по элементным нормам, оценённом в текущих ценах</label>
+          <label data-correct="false"><input type="radio" name="c4q1">На индексации сметы базового 1991 года</label>
+          <p class="q-feedback" data-right="Верно — это суть ресурсного метода." data-wrong="Неверно. Это описание укрупнённых показателей или базисно-индексного подхода, а не ресурсного метода."></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Когда целесообразно применять укрупнённые показатели стоимости?</p>
+          <label data-correct="true"><input type="radio" name="c4q2">На предпроектной стадии, когда рабочих чертежей ещё нет</label>
+          <label data-correct="false"><input type="radio" name="c4q2">При приёмке выполненных работ по акту</label>
+          <label data-correct="false"><input type="radio" name="c4q2">При прохождении государственной экспертизы рабочего проекта</label>
+          <p class="q-feedback" data-right="Верно — УПС используют для быстрой оценки на ранней стадии." data-wrong="Неверно. УПС применяют для предварительной оценки без рабочих чертежей; экспертиза и приёмка работ требуют детального ресурсного расчёта."></p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'ch4')">← Назад</button>
+        <button onclick="go(1,'ch4')">Глава 5: Структура сметной стоимости →</button>
+      </div>
+    </section>
+
+    <!-- ============ CH5 ============ -->
+    <section class="chapter" data-title="Структура сметной стоимости" id="ch5">
+      <div class="chapter-head">
+        <div class="stamp"><span>5</span></div>
+        <div>
+          <span class="chapter-eyebrow">Глава 5</span>
+          <h2>Структура сметной стоимости строительства</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">За одной итоговой суммой в смете всегда стоит «слоёный пирог» из нескольких экономически разных составляющих.</p>
+
+      <h3>5.1. Прямые затраты (ПЗ)</h3>
+      <p><span class="term">Прямые затраты</span> — стоимость ресурсов, непосредственно расходуемых на выполнение работы. Они складываются из трёх элементов:</p>
+      <ul>
+        <li><span class="term">материалы, изделия и конструкции</span> — по ценам сборника <span class="doc">ССЦ РК 8.04-08</span>;</li>
+        <li><span class="term">эксплуатация строительных машин и механизмов</span> — по ценам сборника <span class="doc">СЦЭМ РК 8.04-11</span> (стоимость машино-часа с учётом амортизации, топлива, ремонта, оплаты труда машиниста);</li>
+        <li><span class="term">оплата труда рабочих</span> — по нормам затрат труда и расценкам сборника <span class="doc">СЦЗТ РК</span>.</li>
+      </ul>
+      <p>По экспертным оценкам отрасли, прямые затраты, рассчитанные ресурсным методом, формируют порядка 40–50% итоговой сметной стоимости строительства — остальное приходится на накладные расходы, прибыль и прочие затраты, которые нормируются иначе.</p>
+
+      <h3>5.2. Накладные расходы (НР)</h3>
+      <p><span class="term">Накладные расходы</span> — это косвенные затраты подрядной организации на организацию, управление и обслуживание строительного производства: содержание административно-управленческого персонала, охрана труда, временные сооружения общеплощадочного назначения, командировочные расходы и т.п. Они не относятся к конкретной операции, поэтому нормируются не по факту, а в процентах — обычно от фонда оплаты труда рабочих или от прямых затрат, по нормативам, дифференцированным по видам работ. Порядок их учёта определён документом <span class="doc">НДЦС РК 8.04-09-2022</span> «Сметные нормы дополнительных затрат. Затраты на организацию и управление строительством».</p>
+
+      <h3>5.3. Сметная прибыль (плановые накопления)</h3>
+      <p><span class="term">Сметная прибыль</span> — нормативная прибыль подрядной организации, заложенная в стоимость работ для обеспечения её хозяйственной деятельности (развития производства, материального поощрения работников, уплаты части налогов). Как и накладные расходы, она устанавливается в процентах от расчётной базы по нормативам, дифференцированным по видам работ, а не определяется индивидуальной калькуляцией для каждой сметы.</p>
+
+      <h3>5.4. Лимитированные затраты</h3>
+      <p>Помимо ПЗ, НР и сметной прибыли, в стоимость стройки в целом (на уровне сводного сметного расчёта) включаются <span class="term">лимитированные затраты</span> — расходы, объём которых нормируется в процентах от итога предыдущих глав:</p>
+      <ul>
+        <li>удорожание работ, выполняемых в зимний период;</li>
+        <li>временные здания и сооружения, обслуживающие стройку в целом;</li>
+        <li>резерв на непредвиденные работы и затраты;</li>
+        <li>прочие работы и затраты — их примерный перечень приведён в приложении А к <span class="doc">НДЦС РК 8.01-08-2022</span> применительно к части II «Строительство» сводного сметного расчёта.</li>
+      </ul>
+
+      <h3>5.5. Налог на добавленную стоимость (НДС)</h3>
+      <p>Завершающий элемент сметной стоимости — НДС, начисляемый на итоговую сумму сводного сметного расчёта. С 1 января 2026 года в Казахстане действует ставка НДС 16% (ранее — 12%); это значение по умолчанию заложено и в актуальные версии сметных программ. Поскольку ставка налога устанавливается налоговым законодательством и может изменяться, перед расчётом сверяйте действующую ставку отдельно от методики самой сметы.</p>
+
+      <div class="worked-example">
+        <span class="we-label">Иллюстративный пример: из чего складывается итоговая стоимость</span>
+        <p>Цифры ниже — условный учебный пример, а не официальные нормативы (реальные процентные ставки накладных расходов и сметной прибыли дифференцированы по видам работ и устанавливаются нормативными документами).</p>
+        <table>
+          <thead><tr><th>Показатель</th><th class="num">Значение</th></tr></thead>
+          <tbody>
+            <tr><td>Прямые затраты (ПЗ)</td><td class="num">1 000 000 тенге</td></tr>
+            <tr><td>Накладные расходы, условно 15% от ПЗ</td><td class="num">150 000 тенге</td></tr>
+            <tr><td>Сметная прибыль, условно 8% от (ПЗ + НР)</td><td class="num">92 000 тенге</td></tr>
+            <tr><td>Итого сметная стоимость без НДС</td><td class="num">1 242 000 тенге</td></tr>
+            <tr><td>НДС, 16%</td><td class="num">198 720 тенге</td></tr>
+          </tbody>
+          <tfoot><tr><td>Итого сметная стоимость с НДС</td><td class="num">1 440 720 тенге</td></tr></tfoot>
+        </table>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-title">Проверьте себя</div>
+        <div class="q">
+          <p class="q-text">1. Что входит в прямые затраты сметы?</p>
+          <label data-correct="false"><input type="radio" name="c5q1">Только стоимость материалов</label>
+          <label data-correct="true"><input type="radio" name="c5q1">Стоимость материалов, эксплуатации машин и оплаты труда рабочих</label>
+          <label data-correct="false"><input type="radio" name="c5q1">Накладные расходы и сметная прибыль</label>
+          <p class="q-feedback" data-right="Верно — это три ресурсные составляющие прямых затрат." data-wrong="Неверно. Прямые затраты включают все три ресурсные составляющие; накладные расходы и прибыль — отдельные статьи."></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Как нормируются накладные расходы и сметная прибыль?</p>
+          <label data-correct="true"><input type="radio" name="c5q2">В процентах от расчётной базы, дифференцированных по видам работ</label>
+          <label data-correct="false"><input type="radio" name="c5q2">Индивидуальной калькуляцией по каждой операции, как материалы</label>
+          <label data-correct="false"><input type="radio" name="c5q2">Фиксированной суммой, одинаковой для всех объектов</label>
+          <p class="q-feedback" data-right="Верно — это нормативный процент, а не индивидуальный расчёт." data-wrong="Неверно. Они нормируются процентом от базы, дифференцированным по видам работ, согласно НДЦС РК 8.04-09-2022."></p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'ch5')">← Назад</button>
+        <button onclick="go(1,'ch5')">Глава 6: Локальная смета на практике →</button>
+      </div>
+    </section>
+
+    <!-- ============ CH6 ============ -->
+    <section class="chapter" data-title="Локальная смета: практика" id="ch6">
+      <div class="chapter-head">
+        <div class="stamp"><span>6</span></div>
+        <div>
+          <span class="chapter-eyebrow">Глава 6</span>
+          <h2>Локальная смета: правила составления и пример расчёта</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Локальная смета — это рабочий инструмент сметчика: именно здесь теория ресурсного метода превращается в конкретные строки и суммы.</p>
+
+      <h3>6.1. От элементных норм к единичным сметным ценам</h3>
+      <p>До 2023 года расчёт велся через <span class="term">элементные сметные нормы (ЭСН)</span>: норму расхода ресурсов на единицу работы сметчик брал из сборника ЭСН, а цену каждого ресурса — из соответствующего ценового сборника, после чего вручную (или в программе) перемножал и суммировал. С 2023 года для большинства строительно-монтажных работ введены <span class="term">единичные сметные цены (ЕСЦ)</span> — уже готовые, рассчитанные расценки на единицу работы в текущем уровне цен, разбитые по сборникам в зависимости от типа объекта (здания жилищно-гражданского назначения, линейные сооружения, автомобильные дороги и т.д.). Элементные нормы при этом не исчезли полностью — они продолжают применяться, например, для ремонтно-строительных работ и монтажа оборудования.</p>
+
+      <h3>6.2. Структура таблицы локальной сметы</h3>
+      <p>Независимо от того, считается смета вручную или в программе, таблица локальной сметы содержит обязательные графы:</p>
+      <table>
+        <caption>Типовые графы локальной сметы</caption>
+        <thead><tr><th>№</th><th>Графа</th><th>Содержание</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>№ п/п</td><td>Порядковый номер позиции</td></tr>
+          <tr><td>2</td><td>Шифр расценки</td><td>Номер позиции по сборнику ЕСЦ/ЭСН</td></tr>
+          <tr><td>3</td><td>Наименование работ и затрат</td><td>Краткое описание операции</td></tr>
+          <tr><td>4</td><td>Единица измерения</td><td>м², м³, т, шт. и т.п.</td></tr>
+          <tr><td>5</td><td>Количество</td><td>Объём по ведомости объёмов работ</td></tr>
+          <tr><td>6</td><td>Стоимость единицы, в т.ч. ПЗ / материалы / машины / труд</td><td>Берётся из сборника расценок</td></tr>
+          <tr><td>7</td><td>Общая стоимость</td><td>Графа 5 × графа 6</td></tr>
+          <tr><td>8</td><td>Затраты труда, чел.-ч</td><td>Для последующего расчёта накладных расходов и прибыли</td></tr>
+        </tbody>
+      </table>
+
+      <h3>6.3. Пошаговый пример</h3>
+      <p>Рассмотрим упрощённый учебный пример: устройство цементно-песчаной стяжки пола площадью 50 м². Подставленные цены условные — в реальном расчёте они берутся из действующего сборника ЕСЦ соответствующего уровня цен.</p>
+
+      <div class="worked-example">
+        <span class="we-label">Шаг 1. Прямые затраты по позиции</span>
+        <table>
+          <thead><tr><th>Показатель</th><th class="num">Значение</th></tr></thead>
+          <tbody>
+            <tr><td>Объём работ</td><td class="num">50 м²</td></tr>
+            <tr><td>Цена за 1 м² по сборнику ЕСЦ (условно)</td><td class="num">4 200 тенге</td></tr>
+            <tr><td>Прямые затраты по позиции (50 × 4 200)</td><td class="num">210 000 тенге</td></tr>
+          </tbody>
+        </table>
+        <span class="we-label">Шаг 2. Накладные расходы и сметная прибыль</span>
+        <table>
+          <thead><tr><th>Показатель</th><th class="num">Значение</th></tr></thead>
+          <tbody>
+            <tr><td>Накладные расходы, условно 18% от ПЗ</td><td class="num">37 800 тенге</td></tr>
+            <tr><td>Сметная прибыль, условно 10% от (ПЗ+НР)</td><td class="num">24 780 тенге</td></tr>
+          </tbody>
+          <tfoot><tr><td>Итого по локальной смете без НДС</td><td class="num">272 580 тенге</td></tr></tfoot>
+        </table>
+      </div>
+
+      <p>Эта сумма далее войдёт в объектную смету, где будет просуммирована с остальными локальными сметами по объекту (стены, кровля, инженерные сети и т.д.), а итоговый НДС начислят уже на уровне сводного сметного расчёта (Глава 7), а не на каждую локальную смету отдельно.</p>
+
+      <div class="note">
+        <span class="callout-label">Практический совет</span>
+        <p>Самая частая ошибка начинающего сметчика — несовпадение объёмов в смете и в ведомости объёмов работ, подготовленной проектировщиком. Перед расчётом всегда сверяйте графу «количество» с актуальной редакцией рабочих чертежей: если проект поменялся, а смета — нет, расхождение обязательно всплывёт на экспертизе или при приёмке работ.</p>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-title">Проверьте себя</div>
+        <div class="q">
+          <p class="q-text">1. Что заменило элементные сметные нормы для большинства строительно-монтажных работ с 2023 года?</p>
+          <label data-correct="true"><input type="radio" name="c6q1">Единичные сметные цены (ЕСЦ)</label>
+          <label data-correct="false"><input type="radio" name="c6q1">Укрупнённые показатели стоимости</label>
+          <label data-correct="false"><input type="radio" name="c6q1">Ведомость договорной цены</label>
+          <p class="q-feedback" data-right="Верно — с 2023 года применяются ЕСЦ." data-wrong="Неверно. Речь идёт о единичных сметных ценах (ЕСЦ)."></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. На каком уровне сметной документации обычно начисляется итоговый НДС?</p>
+          <label data-correct="false"><input type="radio" name="c6q2">На каждой локальной смете отдельно</label>
+          <label data-correct="true"><input type="radio" name="c6q2">На уровне сводного сметного расчёта стоимости строительства</label>
+          <label data-correct="false"><input type="radio" name="c6q2">В ведомости договорной цены</label>
+          <p class="q-feedback" data-right="Верно — НДС начисляется на итог сводного сметного расчёта." data-wrong="Неверно. НДС начисляется на итоговую сумму сводного сметного расчёта."></p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'ch6')">← Назад</button>
+        <button onclick="go(1,'ch6')">Глава 7: Сводный сметный расчёт →</button>
+      </div>
+    </section>
+
+    <!-- ============ CH7 ============ -->
+    <section class="chapter" data-title="Сводный сметный расчёт" id="ch7">
+      <div class="chapter-head">
+        <div class="stamp"><span>7</span></div>
+        <div>
+          <span class="chapter-eyebrow">Глава 7</span>
+          <h2>Сводный сметный расчёт стоимости строительства</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Если локальная смета — это лист бухгалтерской книги, то сводный сметный расчёт — её итоговый баланс по всей стройке.</p>
+
+      <h3>7.1. Назначение документа</h3>
+      <p><span class="term">Сводный сметный расчёт стоимости строительства (ССРСС)</span> объединяет стоимость всех объектов и всех видов затрат по стройке в целом — от подготовки территории до пусконаладочных работ и резерва на непредвиденные затраты. Это документ, который проходит государственную экспертизу (Глава 10) и становится официальной сметной стоимостью проекта.</p>
+
+      <h3>7.2. Группировка затрат по главам</h3>
+      <p>Затраты в ССРСС традиционно группируются по главам — структуре, унаследованной от советской методологии и сохранённой (с уточнениями) в современных казахстанских нормативных документах. Ниже приведена обобщённая структура глав, которая используется как ориентир; точный перечень и нумерация регламентированы действующей редакцией <span class="doc">НДЦС РК 8.01-08-2022</span> и его приложением А, поэтому при реальном проектировании сверяйтесь с этим документом.</p>
+      <table>
+        <caption>Обобщённая структура глав сводного сметного расчёта</caption>
+        <thead><tr><th>Глава</th><th>Содержание</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Подготовка территории строительства</td></tr>
+          <tr><td>2</td><td>Основные объекты строительства</td></tr>
+          <tr><td>3</td><td>Объекты подсобного и обслуживающего назначения</td></tr>
+          <tr><td>4</td><td>Объекты энергетического хозяйства</td></tr>
+          <tr><td>5</td><td>Объекты транспортного хозяйства и связи</td></tr>
+          <tr><td>6</td><td>Наружные сети и сооружения водоснабжения, канализации, теплоснабжения, газоснабжения</td></tr>
+          <tr><td>7</td><td>Благоустройство и озеленение территории</td></tr>
+          <tr><td>8</td><td>Временные здания и сооружения</td></tr>
+          <tr><td>9</td><td>Прочие работы и затраты</td></tr>
+          <tr><td>10</td><td>Содержание дирекции (технический надзор заказчика)</td></tr>
+          <tr><td>11</td><td>Подготовка эксплуатационных кадров</td></tr>
+          <tr><td>12</td><td>Проектные и изыскательские работы</td></tr>
+        </tbody>
+      </table>
+      <p>После итога по главам 1–12 (в практике сметчиков эту сумму часто называют «итог глав 1–12», аналогично встречающейся формулировке «итог глав 1–8» в типовых сметах для линейных и небольших объектов) начисляется <span class="term">резерв на непредвиденные работы и затраты</span> — процент, зависящий от вида и сложности объекта, а затем — НДС на итоговую сумму.</p>
+
+      <h3>7.3. Части сводного сметного расчёта</h3>
+      <p>Главы группируются в укрупнённые части документа. Так, приложение А к <span class="doc">НДЦС РК 8.01-08-2022</span> описывает примерный перечень прочих работ и затрат именно для части II «Строительство» — то есть в документе предусмотрено деление на смысловые части (например, подготовительные мероприятия, собственно строительство, оборудование и инвентарь, прочие затраты). Конкретный состав и нумерацию частей нужно проверять по действующей редакции документа, поскольку он уточнялся изменениями 2023 и 2025 годов.</p>
+
+      <div class="note">
+        <span class="callout-label">Из практики</span>
+        <p>В реальных сметах, прошедших экспертизу, можно увидеть, например, формулировку «Глава 2. Основные объекты строительства» с перечнем конкретных локальных смет внутри — это подтверждает, что глава ССРСС — не абстракция, а реальный раздел документа, в который «подгружаются» суммы из объектных смет.</p>
+      </div>
+
+      <h3>7.4. Резерв на непредвиденные работы и затраты</h3>
+      <p>Резерв — это финансовая «подушка», закладываемая на случай уточнения проектных решений в ходе строительства, незначительных удорожаний и подобных рисков. Его процент дифференцирован: для объектов, финансируемых из бюджета, он, как правило, заметно ниже, чем для технически сложных или уникальных объектов. Точный размер резерва для конкретного типа объекта устанавливается действующим нормативным документом и не является произвольным выбором сметчика.</p>
+
+      <div class="quiz">
+        <div class="quiz-title">Проверьте себя</div>
+        <div class="q">
+          <p class="q-text">1. Какой документ объединяет стоимость всех объектов стройки и проходит государственную экспертизу?</p>
+          <label data-correct="false"><input type="radio" name="c7q1">Локальная смета</label>
+          <label data-correct="true"><input type="radio" name="c7q1">Сводный сметный расчёт стоимости строительства</label>
+          <label data-correct="false"><input type="radio" name="c7q1">Ведомость договорной цены</label>
+          <p class="q-feedback" data-right="Верно — ССРСС объединяет всю стройку и идёт на экспертизу." data-wrong="Неверно. Это функция сводного сметного расчёта."></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Что начисляется на итог глав сводного сметного расчёта перед НДС?</p>
+          <label data-correct="true"><input type="radio" name="c7q2">Резерв на непредвиденные работы и затраты</label>
+          <label data-correct="false"><input type="radio" name="c7q2">Сметная прибыль</label>
+          <label data-correct="false"><input type="radio" name="c7q2">Накладные расходы</label>
+          <p class="q-feedback" data-right="Верно — резерв начисляется на итог глав, после него — НДС." data-wrong="Неверно. Накладные расходы и сметная прибыль учитываются раньше, на уровне локальных смет; на итог глав начисляется резерв на непредвиденные затраты."></p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'ch7')">← Назад</button>
+        <button onclick="go(1,'ch7')">Глава 8: Договорная цена и приёмка работ →</button>
+      </div>
+    </section>
+
+    <!-- ============ CH8 ============ -->
+    <section class="chapter" data-title="Договорная цена и приёмка работ" id="ch8">
+      <div class="chapter-head">
+        <div class="stamp"><span>8</span></div>
+        <div>
+          <span class="chapter-eyebrow">Глава 8</span>
+          <h2>Формирование договорной цены и приёмка выполненных работ</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Смета заказчика — это стартовая точка переговоров, а не окончательная цена контракта.</p>
+
+      <h3>8.1. От сметы заказчика до договора подряда</h3>
+      <p>Типичный путь сметной стоимости в закупках выглядит так:</p>
+      <ol>
+        <li>заказчик утверждает проектно-сметную документацию со сметой, прошедшей государственную экспертизу;</li>
+        <li>на основе этой сметы объявляется конкурс закупок строительных работ;</li>
+        <li>потенциальные подрядчики формируют свои предложения (оферты) — фактически собственные сметы, рассчитанные по той же нормативной базе, но иногда с иной оценкой собственных издержек;</li>
+        <li>по итогам конкурса определяется победитель, и заключается договор строительного подряда, в котором фиксируется договорная цена;</li>
+        <li>детализация договорной цены оформляется ведомостью договорной цены (ВДЦ, см. Главу 3), которая служит ценовой основой расчётов на весь срок договора.</li>
+      </ol>
+
+      <h3>8.2. Учёт выполненных объёмов работ</h3>
+      <p>В ходе строительства подрядчик ежемесячно (или по иной согласованной периодичности) подтверждает фактически выполненные объёмы работ. Для этого используются:</p>
+      <ul>
+        <li><span class="term">акт приёмки выполненных работ</span> — документ, в котором по каждой позиции сметы фиксируется выполненный объём и его стоимость по расценкам ВДЦ;</li>
+        <li><span class="term">справка о стоимости выполненных работ</span> — сводный документ за отчётный период для расчётов между заказчиком и подрядчиком;</li>
+        <li><span class="term">отчёт о расходе основных материалов</span> — сопоставление нормативного и фактического расхода материалов, позволяющее контролировать обоснованность списания.</li>
+      </ul>
+      <p>Эти формы во многом унаследованы от общей для стран постсоветского пространства практики (исторически — формы типа КС-2/КС-3/М-29 в России), но в Казахстане применяются собственные утверждённые формы сметной и учётной документации, приведённые в приложении Г к <span class="doc">НДЦС РК 8.01-08-2022</span>; конкретные названия и номера форм нужно уточнять по действующей редакции документа.</p>
+
+      <h3>8.3. Контроль расхождений</h3>
+      <p>На практике расхождения между сметой и фактом возникают почти всегда: меняются объёмы, появляются дополнительные работы, не предусмотренные первоначальным проектом. Любое такое изменение должно быть оформлено документально (дополнительным соглашением, актом на дополнительные работы) и обосновано тем же нормативным аппаратом, что и исходная смета — самостоятельно «договориться на словах» об увеличении стоимости стороны не могут, если речь идёт о бюджетном или регулируемом финансировании.</p>
+
+      <div class="callout">
+        <span class="callout-label">Типичная ошибка</span>
+        <p>Подрядчик включает в акт выполненных работ объём, превышающий запроектированный, без оформления изменений в проектно-сметную документацию. Это создаёт риск отказа в оплате превышения и конфликта с заказчиком — любое изменение объёма должно сначала пройти через корректировку сметы, а не наоборот.</p>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-title">Проверьте себя</div>
+        <div class="q">
+          <p class="q-text">1. На основе чего подрядчики формируют свои предложения (оферты) в конкурсе закупок?</p>
+          <label data-correct="true"><input type="radio" name="c8q1">На основе сметы заказчика и действующей нормативной базы</label>
+          <label data-correct="false"><input type="radio" name="c8q1">Произвольно, без привязки к нормативам</label>
+          <label data-correct="false"><input type="radio" name="c8q1">На основе ведомости договорной цены конкурента</label>
+          <p class="q-feedback" data-right="Верно — оферта строится на смете заказчика и общей нормативной базе." data-wrong="Неверно. Оферта подрядчика основывается на смете заказчика и действующей сметно-нормативной базе."></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Что нужно сделать перед включением в акт выполненных работ объёма, не предусмотренного исходным проектом?</p>
+          <label data-correct="true"><input type="radio" name="c8q2">Оформить изменение проектно-сметной документации (доп. соглашение, акт на дополнительные работы)</label>
+          <label data-correct="false"><input type="radio" name="c8q2">Просто увеличить итоговую сумму в акте</label>
+          <label data-correct="false"><input type="radio" name="c8q2">Подождать следующего отчётного периода</label>
+          <p class="q-feedback" data-right="Верно — любое изменение объёма должно пройти документальное оформление." data-wrong="Неверно. Любое отклонение от проекта требует документального оформления и обоснования, прежде чем попадёт в акт."></p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'ch8')">← Назад</button>
+        <button onclick="go(1,'ch8')">Глава 9: Программные комплексы →</button>
+      </div>
+    </section>
+
+    <!-- ============ CH9 ============ -->
+    <section class="chapter" data-title="Программные комплексы" id="ch9">
+      <div class="chapter-head">
+        <div class="stamp"><span>9</span></div>
+        <div>
+          <span class="chapter-eyebrow">Глава 9</span>
+          <h2>Программные комплексы для сметчика</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Программа не заменяет знание методологии — она освобождает сметчика от рутинного арифметического труда, оставляя за человеком решения, требующие понимания норм.</p>
+
+      <h3>9.1. Зачем нужна автоматизация</h3>
+      <p>Локальная смета на крупный объект может содержать сотни позиций, а сводный сметный расчёт — десятки локальных смет. Делать такие расчёты вручную нерационально: специализированные программы хранят актуальную сметно-нормативную базу, автоматически применяют нормы накладных расходов и сметной прибыли по видам работ, формируют все уровни документации и печатные формы, соответствующие требованиям экспертизы.</p>
+
+      <h3>9.2. Основные программные комплексы в Казахстане</h3>
+      <table>
+        <caption>Распространённые сметные программы в РК</caption>
+        <thead><tr><th>Программа</th><th>Особенности</th></tr></thead>
+        <tbody>
+          <tr><td><span class="term">СМЕТА РК</span> / <span class="term">СМЕТА ПИР РК</span></td><td>Десктопные и онлайн-версии; СМЕТА РК — для строительно-монтажных и пусконаладочных работ, СМЕТА ПИР РК — для проектных и изыскательских работ; регулярно обновляются под новый уровень цен и изменения НДЦС РК</td></tr>
+          <tr><td><span class="term">АВС-KZ</span> (АВС-4, АВС ПИР, АВС Аккорд)</td><td>Широко используемое семейство программ для ресурсного метода расчёта, формирования сводных документов, ведомости договорной цены, актов выполненных работ</td></tr>
+          <tr><td>Онлайн-сервисы («СМЕТА РК Онлайн» и аналоги)</td><td>Доступ через браузер без установки и без необходимости вручную обновлять нормативную базу — обновления происходят на стороне сервиса</td></tr>
+        </tbody>
+      </table>
+
+      <h3>9.3. Что умеет типичная сметная программа</h3>
+      <ul>
+        <li>поиск расценок в действующей сметно-нормативной базе по шифру или наименованию работы;</li>
+        <li>автоматический расчёт прямых затрат, накладных расходов и сметной прибыли по нормативам, дифференцированным по видам работ;</li>
+        <li>применение поправочных коэффициентов (зимнее время, стеснённые условия производства работ, высотность и т.п.);</li>
+        <li>формирование локальных, объектных смет и сводного сметного расчёта в формах, утверждённых нормативным документом;</li>
+        <li>подготовку ведомости договорной цены, актов выполненных работ и отчётов по расходу материалов.</li>
+      </ul>
+
+      <div class="note">
+        <span class="callout-label">Программа — инструмент, а не источник истины</span>
+        <p>Любая программа считает ровно так, как настроена сметно-нормативная база внутри неё. Если в систему не загружено актуальное обновление (например, новый уровень цен или новая ставка НДС), результат расчёта будет неверным независимо от того, насколько правильно сметчик ввёл объёмы работ. Поэтому первый шаг перед началом работы в любой программе — проверка версии нормативной базы и даты её актуализации.</p>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-title">Проверьте себя</div>
+        <div class="q">
+          <p class="q-text">1. Какая программа из семейства предназначена именно для проектных и изыскательских работ?</p>
+          <label data-correct="false"><input type="radio" name="c9q1">АВС Аккорд</label>
+          <label data-correct="true"><input type="radio" name="c9q1">СМЕТА ПИР РК</label>
+          <label data-correct="false"><input type="radio" name="c9q1">СМЕТА РК (базовая версия)</label>
+          <p class="q-feedback" data-right="Верно — СМЕТА ПИР РК предназначена для проектно-изыскательских работ." data-wrong="Неверно. Это функция СМЕТА ПИР РК; базовая СМЕТА РК — для строительно-монтажных и пусконаладочных работ."></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Что нужно проверить первым делом перед началом расчёта в сметной программе?</p>
+          <label data-correct="true"><input type="radio" name="c9q2">Актуальность версии сметно-нормативной базы внутри программы</label>
+          <label data-correct="false"><input type="radio" name="c9q2">Цвет интерфейса программы</label>
+          <label data-correct="false"><input type="radio" name="c9q2">Количество установленных на компьютере шрифтов</label>
+          <p class="q-feedback" data-right="Верно — без актуальной базы расчёт будет ошибочным." data-wrong="Неверно. Главное — убедиться, что нормативная база в программе актуальна."></p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'ch9')">← Назад</button>
+        <button onclick="go(1,'ch9')">Глава 10: Государственная экспертиза →</button>
+      </div>
+    </section>
+
+    <!-- ============ CH10 ============ -->
+    <section class="chapter" data-title="Государственная экспертиза" id="ch10">
+      <div class="chapter-head">
+        <div class="stamp"><span>10</span></div>
+        <div>
+          <span class="chapter-eyebrow">Глава 10</span>
+          <h2>Государственная экспертиза проектно-сметной документации</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Экспертиза — это момент, когда чужой специалист проверяет, действительно ли смета соответствует тому, что написано в нормативных документах, а не только тому, что хотелось бы заказчику.</p>
+
+      <h3>10.1. Кто проводит экспертизу</h3>
+      <p>Комплексную вневедомственную экспертизу проектов строительства и комплексную градостроительную экспертизу в Казахстане проводит <span class="term">РГП «Госэкспертиза»</span> — республиканское государственное предприятие, подведомственное Комитету по делам строительства и ЖКХ Министерства промышленности и строительства РК. Эта функция закреплена статьёй 64-4 Закона РК «Об архитектурной, градостроительной и строительной деятельности в РК», а ведение комплексной экспертизы, относящейся к сфере государственной монополии, отнесено именно к РГП «Госэкспертиза» (часть проектов может проходить экспертизу и у иных субъектов рынка экспертных работ, если это не относится к государственной монополии).</p>
+
+      <h3>10.2. Что проверяет эксперт в сметной части проекта</h3>
+      <ul>
+        <li>соответствие объёмов работ в смете объёмам, заявленным в проектных решениях (архитектурных, конструктивных, инженерных разделах);</li>
+        <li>правильность применения расценок и норм — то есть выбраны ли действительно подходящие позиции сборника, а не приблизительные аналоги;</li>
+        <li>корректность применения коэффициентов и поправок к расценкам;</li>
+        <li>правильность определения накладных расходов, сметной прибыли, лимитированных затрат и резерва;</li>
+        <li>соответствие итогового документа утверждённым формам сметной документации.</li>
+      </ul>
+
+      <h3>10.3. Цифровизация экспертизы</h3>
+      <p>С 1 января 2026 года заявки на экспертизу принимаются через новый единый цифровой портал, организованный по принципу «одного окна» — он объединяет заказчиков, проектные и экспертные организации в общей цифровой среде и заменяет прежнюю систему подачи документов. Это часть более широкой тенденции на формирование полноценного цифрового жизненного цикла объекта строительства — от проектирования до экспертизы и ведения государственного банка проектов.</p>
+
+      <div class="note">
+        <span class="callout-label">Почему экспертиза важна для сметчика лично</span>
+        <p>Замечания экспертизы по сметной части — это, по сути, бесплатная профессиональная проверка качества вашей работы. Системные ошибки (неверно выбранная расценка, забытый коэффициент, неучтённый объём) обычно повторяются у одного и того же специалиста из проекта в проект, поэтому разбор замечаний экспертизы — один из самых эффективных способов быстро вырасти в профессии.</p>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-title">Проверьте себя</div>
+        <div class="q">
+          <p class="q-text">1. Какая организация проводит комплексную вневедомственную экспертизу проектов строительства в РК?</p>
+          <label data-correct="false"><input type="radio" name="c10q1">АО «КАЗНИИСА»</label>
+          <label data-correct="true"><input type="radio" name="c10q1">РГП «Госэкспертиза»</label>
+          <label data-correct="false"><input type="radio" name="c10q1">Комитет государственных доходов</label>
+          <p class="q-feedback" data-right="Верно — это функция РГП «Госэкспертиза»." data-wrong="Неверно. Комплексную экспертизу проводит РГП «Госэкспертиза»; КАЗНИИСА разрабатывает нормативную базу, а не проверяет конкретные проекты."></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. С какого момента заявки на комплексную экспертизу принимаются через новый единый цифровой портал «одного окна»?</p>
+          <label data-correct="true"><input type="radio" name="c10q2">С 1 января 2026 года</label>
+          <label data-correct="false"><input type="radio" name="c10q2">С 1 января 2015 года</label>
+          <label data-correct="false"><input type="radio" name="c10q2">С момента принятия закона в 2001 году</label>
+          <p class="q-feedback" data-right="Верно — портал введён с 1 января 2026 года." data-wrong="Неверно. Новый единый портал работает с 1 января 2026 года."></p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'ch10')">← Назад</button>
+        <button onclick="go(1,'ch10')">Глава 11: Реформа и цифровизация →</button>
+      </div>
+    </section>
+
+    <!-- ============ CH11 ============ -->
+    <section class="chapter" data-title="Реформа и цифровизация" id="ch11">
+      <div class="chapter-head">
+        <div class="stamp"><span>11</span></div>
+        <div>
+          <span class="chapter-eyebrow">Глава 11</span>
+          <h2>Реформа сметного нормирования: к рыночному ценообразованию</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Сметное дело в Казахстане — не застывшая система, а объект продолжающейся реформы: то, что вы выучите как «правило», может стать «исторической справкой» уже через несколько лет.</p>
+
+      <h3>11.1. От «системы нормативов» к «ценообразованию»</h3>
+      <p>После 1991 года понятие «ценообразование» как государственное директивное установление цен фактически исчезло из практики, уступив место «системе сметных нормативов» — расчётам по нормам расхода ресурсов и справочным ценам. Текущая реформа, обсуждаемая профессиональным сообществом Казахстана, направлена на то, чтобы вернуть в систему именно рыночную логику ценообразования, а не просто нормирование.</p>
+
+      <h3>11.2. Ключевые направления реформы</h3>
+      <ul>
+        <li><span class="term">сбор данных о реальной сдельной оплате труда</span> — с 2022 года ведётся работа по сбору фактических сдельных расценок на стройках, чтобы сметная стоимость труда отражала реальный рынок, а не устаревшие нормативы;</li>
+        <li><span class="term">переход к индексно-ресурсной модели</span> — регулярный пересчёт базовых ресурсных расценок через коэффициенты (индексы), отражающие текущую рыночную конъюнктуру, по аналогии с практикой стран, которые ведут постоянный мониторинг цен строительства (например, центр управления стоимостью строительства при корейском институте KICT, ежемесячно публикующий индексы цен на основе актуальных рыночных данных);</li>
+        <li><span class="term">актуализация нормативов накладных расходов и сметной прибыли</span> — по экспертным оценкам, эти нормативы не пересматривались системно около тридцати лет, тогда как структура затрат в строительстве за это время существенно изменилась;</li>
+        <li><span class="term">цифровизация всего цикла</span> — единый портал экспертизы, онлайн-сервисы сметных программ, переход документооборота между заказчиком, проектировщиком и экспертной организацией в цифровую среду.</li>
+      </ul>
+
+      <h3>11.3. Что это означает для будущего специалиста</h3>
+      <p>Для студента, который только начинает изучать сметное дело, из этой главы стоит вынести три практических вывода:</p>
+      <ol>
+        <li>заучивать конкретные процентные ставки и шифры документов наизусть малоэффективно — гораздо важнее понимать логику построения сметной стоимости (главы 4–7), которая остаётся устойчивой при смене конкретных цифр;</li>
+        <li>профессиональная привычка регулярно проверять действующую редакцию нормативных документов и обновления сметных программ — не формальность, а часть квалификации сметчика;</li>
+        <li>направление реформы — это сближение сметной стоимости с реальной рыночной ценой, а не дальнейшее усложнение бюрократического нормирования; понимание этой логики помогает быстрее ориентироваться в будущих изменениях.</li>
+      </ol>
+
+      <div class="callout">
+        <span class="callout-label">Контрольный вопрос для размышления</span>
+        <p>Если базовые ресурсные расценки начнут регулярно (например, ежемесячно) индексироваться по аналогии с подходом, который применяет KICT в Южной Корее, как изменится роль сметчика в проекте — станет ли его работа проще (потому что индекс считает компьютер) или сложнее (потому что нужно будет постоянно следить за актуальностью данных)? Однозначного «правильного» ответа здесь нет — это вопрос для обсуждения на занятии.</p>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-title">Проверьте себя</div>
+        <div class="q">
+          <p class="q-text">1. С какого года в Казахстане начат сбор данных о реальной сдельной оплате труда на стройках?</p>
+          <label data-correct="false"><input type="radio" name="c11q1">С 2001 года</label>
+          <label data-correct="true"><input type="radio" name="c11q1">С 2022 года</label>
+          <label data-correct="false"><input type="radio" name="c11q1">С 2026 года</label>
+          <p class="q-feedback" data-right="Верно — сбор данных начат с 2022 года." data-wrong="Неверно. Эта работа ведётся с 2022 года."></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. В чём заключается основная идея перехода к индексно-ресурсной модели?</p>
+          <label data-correct="true"><input type="radio" name="c11q2">В регулярном пересчёте базовых расценок через коэффициенты, отражающие текущий рынок</label>
+          <label data-correct="false"><input type="radio" name="c11q2">В полной отмене нормирования и переходе на свободное договорное ценообразование без расчётов</label>
+          <label data-correct="false"><input type="radio" name="c11q2">В возврате к базе цен 1991 года</label>
+          <p class="q-feedback" data-right="Верно — суть в регулярном пересчёте расценок через рыночные индексы." data-wrong="Неверно. Идея — в регулярном обновлении базовых расценок через рыночные коэффициенты, а не в отмене нормирования."></p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'ch11')">← Назад</button>
+        <button onclick="go(1,'ch11')">Модуль 1. История и теория ценообразования →</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ============ МОДУЛЬ 1. ИСТОРИЯ И ТЕОРИЯ ====================== -->
+    <!-- ============================================================ -->
+
+    <!-- M1T1 -->
+    <section class="chapter" data-title="М1.1. Эволюция ценообразования" id="m1t1">
+      <div class="chapter-head"><div class="stamp"><span>М1</span></div><div><span class="chapter-eyebrow">Модуль 1 · Тема 1</span><h2>Эволюция ценообразования в строительстве</h2></div></div>
+      <p class="chapter-abstract">Как менялись подходы к определению стоимости строительства от жёсткого государственного планирования к рыночным механизмам.</p>
+      <h3>1.1. Советский период</h3>
+      <p>В СССР цены на строительную продукцию устанавливались директивно. Сметы составлялись по единым нормам и расценкам, которые утверждались на союзном уровне и были обязательны для всех организаций. Цены на материалы, машины и труд также фиксировались государством и пересматривались крайне редко.</p>
+      <h3>1.2. Переходный период 1990-х</h3>
+      <p>После распада СССР и перехода к рыночной экономике государственное директивное ценообразование исчезло. Однако сразу же возникла проблема: как определять стоимость строительства в условиях инфляции и отсутствия централизованных цен. В 1990-е годы в Казахстане использовались различные переходные методики, в том числе базисно-компенсационный метод, который предполагал расчёт в ценах 1991 года с последующей компенсацией инфляционных изменений.</p>
+      <h3>1.3. Современный этап</h3>
+      <p>С 2001 года Казахстан формирует собственную национальную сметно-нормативную базу. Ключевые вехи: 2015 год — переход к ресурсно-сметной базе, 2022–2023 годы — внедрение единичных сметных цен и обновление методологии. Сегодня система находится в стадии реформы, направленной на сближение сметных расценок с рыночными ценами.</p>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Какой метод преобладал в 1990-е годы в Казахстане?</p><label data-correct="false"><input type="radio" name="m1t1q1">Ресурсный метод</label><label data-correct="true"><input type="radio" name="m1t1q1">Базисно-компенсационный метод</label><label data-correct="false"><input type="radio" name="m1t1q1">Метод укрупнённых показателей</label><p class="q-feedback" data-right="Верно — в 1990-е использовали базисно-компенсационный метод." data-wrong="Неверно. В 1990-е применялся базисно-компенсационный метод."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m1t1')">← Назад</button><button onclick="go(1,'m1t1')">М1.2. Понятие сметной стоимости →</button></div>
+    </section>
+
+    <!-- M1T2 -->
+    <section class="chapter" data-title="М1.2. Понятие сметной стоимости" id="m1t2">
+      <div class="chapter-head"><div class="stamp"><span>М1</span></div><div><span class="chapter-eyebrow">Модуль 1 · Тема 2</span><h2>Понятие сметной стоимости и её роль в инвестиционном процессе</h2></div></div>
+      <p class="chapter-abstract">Сметная стоимость — это не просто сумма цифр, а инструмент принятия решений.</p>
+      <h3>2.1. Определение</h3>
+      <p>Сметная стоимость строительства — это совокупность денежных средств, необходимых для осуществления строительства в соответствии с проектными решениями, определённая по действующим нормативным документам.</p>
+      <h3>2.2. Функции сметной стоимости</h3>
+      <ul><li>инвестиционная — обоснование объёма капитальных вложений;</li><li>контрактная — основа для заключения договора подряда;</li><li>учётная — для расчётов между заказчиком и подрядчиком;</li><li>контрольная — для сравнения плановых и фактических затрат.</li></ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Сметная стоимость — это:</p><label data-correct="true"><input type="radio" name="m1t2q1">Сумма денежных средств по проекту, рассчитанная по нормативам</label><label data-correct="false"><input type="radio" name="m1t2q1">Рыночная цена объекта строительства</label><label data-correct="false"><input type="radio" name="m1t2q1">Бухгалтерская стоимость основных средств</label><p class="q-feedback" data-right="Верно." data-wrong="Неверно. Сметная стоимость определяется по нормативам, а не как рыночная цена."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m1t2')">← Назад</button><button onclick="go(1,'m1t2')">М1.3. Классификация затрат →</button></div>
+    </section>
+
+    <!-- M1T3 -->
+    <section class="chapter" data-title="М1.3. Классификация затрат" id="m1t3">
+      <div class="chapter-head"><div class="stamp"><span>М1</span></div><div><span class="chapter-eyebrow">Модуль 1 · Тема 3</span><h2>Классификация затрат в строительстве</h2></div></div>
+      <p class="chapter-abstract">Все затраты в смете делятся на группы по экономическому признаку.</p>
+      <h3>3.1. Прямые и косвенные затраты</h3>
+      <p>Прямые затраты — это ресурсы, непосредственно расходуемые на производство работ (материалы, машины, труд). Косвенные — это накладные расходы, связанные с организацией и управлением строительством.</p>
+      <h3>3.2. Постоянные и переменные</h3>
+      <p>Постоянные затраты не зависят от объёма работ (аренда офиса, зарплата администрации), переменные — изменяются пропорционально объёму (материалы, зарплата рабочих).</p>
+      <h3>3.3. Основные и накладные</h3>
+      <p>Основные — непосредственно связанные с технологическим процессом. Накладные — на управление и обслуживание.</p>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. К косвенным затратам относятся:</p><label data-correct="true"><input type="radio" name="m1t3q1">Накладные расходы</label><label data-correct="false"><input type="radio" name="m1t3q1">Стоимость материалов</label><label data-correct="false"><input type="radio" name="m1t3q1">Зарплата рабочих</label><p class="q-feedback" data-right="Верно — накладные расходы — это косвенные затраты." data-wrong="Неверно. Косвенные — это накладные расходы."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m1t3')">← Назад</button><button onclick="go(1,'m1t3')">М1.4. Ценообразующие факторы →</button></div>
+    </section>
+
+    <!-- M1T4 -->
+    <section class="chapter" data-title="М1.4. Ценообразующие факторы" id="m1t4">
+      <div class="chapter-head"><div class="stamp"><span>М1</span></div><div><span class="chapter-eyebrow">Модуль 1 · Тема 4</span><h2>Факторы, влияющие на стоимость строительства</h2></div></div>
+      <p class="chapter-abstract">Стоимость строительства зависит не только от объёмов работ, но и от множества внешних и внутренних факторов.</p>
+      <ul>
+        <li><span class="term">Региональные факторы</span> — уровень цен на ресурсы, климатические условия, удалённость от поставщиков;</li>
+        <li><span class="term">Конструктивные решения</span> — сложность, этажность, материал стен, фундамента;</li>
+        <li><span class="term">Сроки строительства</span> — сжатые сроки требуют увеличения ресурсов;</li>
+        <li><span class="term">Экономическая ситуация</span> — инфляция, курс валют, стоимость кредитов;</li>
+        <li><span class="term">Нормативные требования</span> — обязательные коэффициенты, экологические стандарты.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Какой фактор относится к региональным?</p><label data-correct="true"><input type="radio" name="m1t4q1">Удалённость от поставщиков материалов</label><label data-correct="false"><input type="radio" name="m1t4q1">Этажность здания</label><label data-correct="false"><input type="radio" name="m1t4q1">Срок кредита</label><p class="q-feedback" data-right="Верно — удалённость влияет на транспортные расходы." data-wrong="Неверно. Этажность — конструктивный фактор, а срок кредита — экономический."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m1t4')">← Назад</button><button onclick="go(1,'m1t4')">М1.5. Принципы сметного нормирования →</button></div>
+    </section>
+
+    <!-- M1T5 -->
+    <section class="chapter" data-title="М1.5. Принципы сметного нормирования" id="m1t5">
+      <div class="chapter-head"><div class="stamp"><span>М1</span></div><div><span class="chapter-eyebrow">Модуль 1 · Тема 5</span><h2>Основные принципы сметного нормирования</h2></div></div>
+      <p class="chapter-abstract">Сметные нормативы строятся на определённых принципах, обеспечивающих их объективность и применимость.</p>
+      <ul>
+        <li><span class="term">Принцип обоснованности</span> — нормативы основаны на проектных решениях и технологических картах;</li>
+        <li><span class="term">Принцип достоверности</span> — использование актуальных цен и норм;</li>
+        <li><span class="term">Принцип полноты</span> — учёт всех затрат, связанных со строительством;</li>
+        <li><span class="term">Принцип системности</span> — нормативы взаимосвязаны и образуют единую базу;</li>
+        <li><span class="term">Принцип адаптивности</span> — возможность обновления и корректировки при изменении условий.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Какой принцип означает, что нормативы должны пересматриваться при изменении цен?</p><label data-correct="true"><input type="radio" name="m1t5q1">Адаптивность</label><label data-correct="false"><input type="radio" name="m1t5q1">Обоснованность</label><label data-correct="false"><input type="radio" name="m1t5q1">Полнота</label><p class="q-feedback" data-right="Верно — адаптивность позволяет обновлять базу." data-wrong="Неверно. Адаптивность — это способность базы обновляться."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m1t5')">← Назад</button><button onclick="go(1,'m1t5')">М1.6. Понятие единичной расценки →</button></div>
+    </section>
+
+    <!-- M1T6 -->
+    <section class="chapter" data-title="М1.6. Единичная расценка" id="m1t6">
+      <div class="chapter-head"><div class="stamp"><span>М1</span></div><div><span class="chapter-eyebrow">Модуль 1 · Тема 6</span><h2>Единичные расценки: назначение и виды</h2></div></div>
+      <p class="chapter-abstract">Единичная расценка — это стоимость единицы работы, включающая все прямые затраты.</p>
+      <h3>6.1. Назначение</h3>
+      <p>ЕСЦ используются для расчёта прямых затрат в локальных сметах. Они включают стоимость материалов, эксплуатации машин и оплаты труда рабочих на единицу объёма работ.</p>
+      <h3>6.2. Виды расценок</h3>
+      <ul>
+        <li><span class="term">Общестроительные</span> — для зданий и сооружений;</li>
+        <li><span class="term">Специализированные</span> — для дорог, мостов, трубопроводов;</li>
+        <li><span class="term">Монтажные</span> — для оборудования;</li>
+        <li><span class="term">Ремонтные</span> — для ремонтно-строительных работ.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Что включает единичная расценка?</p><label data-correct="false"><input type="radio" name="m1t6q1">Только стоимость материалов</label><label data-correct="true"><input type="radio" name="m1t6q1">Все прямые затраты (материалы, машины, труд)</label><label data-correct="false"><input type="radio" name="m1t6q1">Накладные расходы и прибыль</label><p class="q-feedback" data-right="Верно — ЕСЦ включает прямые затраты." data-wrong="Неверно. ЕСЦ включает прямые затраты, а не накладные расходы."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m1t6')">← Назад</button><button onclick="go(1,'m1t6')">М1.7. Сметные нормы и нормативы →</button></div>
+    </section>
+
+    <!-- M1T7 -->
+    <section class="chapter" data-title="М1.7. Сметные нормы" id="m1t7">
+      <div class="chapter-head"><div class="stamp"><span>М1</span></div><div><span class="chapter-eyebrow">Модуль 1 · Тема 7</span><h2>Сметные нормы: элементные и укрупнённые</h2></div></div>
+      <p class="chapter-abstract">Нормы — это количественные показатели расхода ресурсов на единицу работы.</p>
+      <ul>
+        <li><span class="term">Элементные сметные нормы (ЭСН)</span> — расход материалов, машин и труда на конкретную операцию;</li>
+        <li><span class="term">Укрупнённые сметные нормы (УСН)</span> — расход на комплекс работ или конструктивный элемент;</li>
+        <li><span class="term">Укрупнённые показатели стоимости (УПС)</span> — стоимость единицы конечной продукции (1 м², 1 место).</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Какие нормы используются для детального расчёта в рабочей документации?</p><label data-correct="true"><input type="radio" name="m1t7q1">Элементные нормы (ЭСН)</label><label data-correct="false"><input type="radio" name="m1t7q1">Укрупнённые показатели</label><label data-correct="false"><input type="radio" name="m1t7q1">Средние отраслевые нормы</label><p class="q-feedback" data-right="Верно — для детальных расчётов применяют ЭСН." data-wrong="Неверно. Для детального расчёта используют ЭСН."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m1t7')">← Назад</button><button onclick="go(1,'m1t7')">М1.8. Индексы изменения стоимости →</button></div>
+    </section>
+
+    <!-- M1T8 -->
+    <section class="chapter" data-title="М1.8. Индексы стоимости" id="m1t8">
+      <div class="chapter-head"><div class="stamp"><span>М1</span></div><div><span class="chapter-eyebrow">Модуль 1 · Тема 8</span><h2>Индексы изменения сметной стоимости</h2></div></div>
+      <p class="chapter-abstract">Индексы — это коэффициенты для пересчёта базовых цен в текущий уровень.</p>
+      <ul>
+        <li><span class="term">Индекс-дефлятор</span> — общий индекс инфляции в строительстве;</li>
+        <li><span class="term">Индекс по статьям затрат</span> — отдельно на материалы, машины, труд;</li>
+        <li><span class="term">Индекс по видам работ</span> — дифференцированный для различных типов строительства.</li>
+      </ul>
+      <div class="callout"><span class="callout-label">Примечание</span><p>Индексы разрабатывает КАЗНИИСА и утверждает Комитет по делам строительства. Они публикуются ежеквартально или ежемесячно.</p></div>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Для чего применяются индексы стоимости?</p><label data-correct="true"><input type="radio" name="m1t8q1">Для пересчёта базовых цен в текущие</label><label data-correct="false"><input type="radio" name="m1t8q1">Для расчёта накладных расходов</label><label data-correct="false"><input type="radio" name="m1t8q1">Для определения сметной прибыли</label><p class="q-feedback" data-right="Верно — индексы пересчитывают цены." data-wrong="Неверно. Индексы используются для пересчёта цен."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m1t8')">← Назад</button><button onclick="go(1,'m1t8')">М1.9. Базисный и текущий уровни цен →</button></div>
+    </section>
+
+    <!-- M1T9 -->
+    <section class="chapter" data-title="М1.9. Базисный и текущий уровни цен" id="m1t9">
+      <div class="chapter-head"><div class="stamp"><span>М1</span></div><div><span class="chapter-eyebrow">Модуль 1 · Тема 9</span><h2>Базисный и текущий уровни цен в сметах</h2></div></div>
+      <p class="chapter-abstract">Сметы могут составляться в базисном (фиксированном) или текущем (прогнозном) уровне цен.</p>
+      <ul>
+        <li><span class="term">Базисный уровень</span> — цены на момент утверждения нормативной базы (например, 2001 год, 2022 год). Используется для сравнения и анализа;</li>
+        <li><span class="term">Текущий уровень</span> — цены на момент составления сметы с учётом инфляции. Применяется для финансирования и расчётов.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. В каком уровне цен составляется смета для финансирования строительства?</p><label data-correct="true"><input type="radio" name="m1t9q1">В текущем уровне цен</label><label data-correct="false"><input type="radio" name="m1t9q1">В базисном уровне цен</label><label data-correct="false"><input type="radio" name="m1t9q1">В ценах 1991 года</label><p class="q-feedback" data-right="Верно — для финансирования используют текущий уровень." data-wrong="Неверно. Для финансирования применяют текущий уровень цен."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m1t9')">← Назад</button><button onclick="go(1,'m1t9')">М1.10. Структура РСНБ →</button></div>
+    </section>
+
+    <!-- M1T10 -->
+    <section class="chapter" data-title="М1.10. Структура РСНБ" id="m1t10">
+      <div class="chapter-head"><div class="stamp"><span>М1</span></div><div><span class="chapter-eyebrow">Модуль 1 · Тема 10</span><h2>Республиканская сметно-нормативная база: структура</h2></div></div>
+      <p class="chapter-abstract">РСНБ — это система взаимосвязанных документов, обеспечивающих единый порядок ценообразования в Казахстане.</p>
+      <ul>
+        <li><span class="term">Методологические документы</span> — НДЦС РК, определяющие порядок расчёта;</li>
+        <li><span class="term">Сборники цен на ресурсы</span> — ССЦ, СЦЭМ, СЦЗТ, СЦПГ;</li>
+        <li><span class="term">Сборники расценок</span> — ЕСЦ, ЭСН;</li>
+        <li><span class="term">Индексы и укрупнённые показатели</span> — для пересчёта и предварительной оценки.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Какие документы относятся к методологическим в РСНБ?</p><label data-correct="true"><input type="radio" name="m1t10q1">НДЦС РК 8.01-08</label><label data-correct="false"><input type="radio" name="m1t10q1">ССЦ РК 8.04-08</label><label data-correct="false"><input type="radio" name="m1t10q1">ЭСН РК 8.04-01</label><p class="q-feedback" data-right="Верно — методологические документы определяют порядок расчёта." data-wrong="Неверно. Методологические — это НДЦС РК."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m1t10')">← Назад</button><button onclick="go(1,'m1t10')">Модуль 2. Сборники цен и нормативы →</button></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ============ МОДУЛЬ 2. СБОРНИКИ ЦЕН И НОРМАТИВЫ ============ -->
+    <!-- ============================================================ -->
+
+    <!-- M2T1 -->
+    <section class="chapter" data-title="М2.1. Сборник ССЦ РК 8.04-08" id="m2t1">
+      <div class="chapter-head"><div class="stamp"><span>М2</span></div><div><span class="chapter-eyebrow">Модуль 2 · Тема 1</span><h2>Сборник сметных цен на материалы, изделия и конструкции (ССЦ РК 8.04-08)</h2></div></div>
+      <p class="chapter-abstract">ССЦ содержит текущие цены на строительные материалы, которые используются в сметных расчётах.</p>
+      <ul>
+        <li>Цены приводятся за единицу измерения (м³, т, шт. и т.д.);</li>
+        <li>Включают стоимость приобретения, транспортные расходы, заготовительно-складские расходы;</li>
+        <li>Обновляются ежеквартально или ежегодно в зависимости от уровня цен.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Что включает цена материала в ССЦ?</p><label data-correct="true"><input type="radio" name="m2t1q1">Стоимость приобретения, транспорт, складские расходы</label><label data-correct="false"><input type="radio" name="m2t1q1">Только стоимость приобретения</label><label data-correct="false"><input type="radio" name="m2t1q1">Стоимость приобретения и НДС</label><p class="q-feedback" data-right="Верно — в цену входят все расходы до приобъектного склада." data-wrong="Неверно. Цена включает приобретение, транспорт и складские расходы."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m2t1')">← Назад</button><button onclick="go(1,'m2t1')">М2.2. Сборник СЦЭМ РК 8.04-11 →</button></div>
+    </section>
+
+    <!-- M2T2 -->
+    <section class="chapter" data-title="М2.2. СЦЭМ РК 8.04-11" id="m2t2">
+      <div class="chapter-head"><div class="stamp"><span>М2</span></div><div><span class="chapter-eyebrow">Модуль 2 · Тема 2</span><h2>Сборник сметных цен на эксплуатацию машин и механизмов (СЦЭМ РК 8.04-11)</h2></div></div>
+      <p class="chapter-abstract">СЦЭМ содержит стоимость одного машино-часа работы строительной техники.</p>
+      <ul>
+        <li>Включает амортизацию, стоимость топлива, смазочных материалов, ремонт, зарплату машиниста;</li>
+        <li>Дифференцируется по типам машин и условиям эксплуатации;</li>
+        <li>Применяется для расчёта затрат на эксплуатацию механизмов.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Что входит в стоимость машино-часа по СЦЭМ?</p><label data-correct="true"><input type="radio" name="m2t2q1">Амортизация, топливо, ремонт, зарплата машиниста</label><label data-correct="false"><input type="radio" name="m2t2q1">Только амортизация</label><label data-correct="false"><input type="radio" name="m2t2q1">Только топливо и смазка</label><p class="q-feedback" data-right="Верно — это полная стоимость часа работы." data-wrong="Неверно. Включает все составляющие: амортизацию, топливо, ремонт, зарплату."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m2t2')">← Назад</button><button onclick="go(1,'m2t2')">М2.3. Сборник СЦЗТ РК 8.01-13 →</button></div>
+    </section>
+
+    <!-- M2T3 -->
+    <section class="chapter" data-title="М2.3. СЦЗТ РК 8.01-13" id="m2t3">
+      <div class="chapter-head"><div class="stamp"><span>М2</span></div><div><span class="chapter-eyebrow">Модуль 2 · Тема 3</span><h2>Сборник сметных цен на затраты труда (СЦЗТ РК 8.01-13)</h2></div></div>
+      <p class="chapter-abstract">СЦЗТ определяет стоимость одного человеко-часа работы строительных рабочих по разрядам.</p>
+      <ul>
+        <li>Учитывает средний уровень оплаты труда в строительстве;</li>
+        <li>Дифференцируется по разрядам рабочих и видам работ;</li>
+        <li>Применяется для расчёта оплаты труда в прямых затратах.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. От чего зависит стоимость человеко-часа по СЦЗТ?</p><label data-correct="true"><input type="radio" name="m2t3q1">От разряда рабочего и вида работ</label><label data-correct="false"><input type="radio" name="m2t3q1">От стажа работы</label><label data-correct="false"><input type="radio" name="m2t3q1">От региона</label><p class="q-feedback" data-right="Верно — дифференциация по разрядам и видам работ." data-wrong="Неверно. Стоимость зависит от разряда и вида работ."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m2t3')">← Назад</button><button onclick="go(1,'m2t3')">М2.4. Сборник СЦПГ РК 8.04-12 →</button></div>
+    </section>
+
+    <!-- M2T4 -->
+    <section class="chapter" data-title="М2.4. СЦПГ РК 8.04-12" id="m2t4">
+      <div class="chapter-head"><div class="stamp"><span>М2</span></div><div><span class="chapter-eyebrow">Модуль 2 · Тема 4</span><h2>Сборник цен на перевозки грузов (СЦПГ РК 8.04-12)</h2></div></div>
+      <p class="chapter-abstract">СЦПГ содержит стоимость перевозки строительных грузов автомобильным транспортом.</p>
+      <ul>
+        <li>Учитывает расстояние, класс груза, тип транспортного средства;</li>
+        <li>Применяется для расчёта транспортных расходов в составе стоимости материалов.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Для чего используется СЦПГ?</p><label data-correct="true"><input type="radio" name="m2t4q1">Для расчёта стоимости перевозки материалов</label><label data-correct="false"><input type="radio" name="m2t4q1">Для расчёта эксплуатации машин</label><label data-correct="false"><input type="radio" name="m2t4q1">Для расчёта оплаты труда</label><p class="q-feedback" data-right="Верно — СЦПГ применяется для транспортных расходов." data-wrong="Неверно. СЦПГ используется для расчёта перевозок."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m2t4')">← Назад</button><button onclick="go(1,'m2t4')">М2.5. Нормативы накладных расходов →</button></div>
+    </section>
+
+    <!-- M2T5 -->
+    <section class="chapter" data-title="М2.5. Нормативы накладных расходов" id="m2t5">
+      <div class="chapter-head"><div class="stamp"><span>М2</span></div><div><span class="chapter-eyebrow">Модуль 2 · Тема 5</span><h2>Нормативы накладных расходов: структура и применение</h2></div></div>
+      <p class="chapter-abstract">Накладные расходы нормируются в процентах от фонда оплаты труда или прямых затрат.</p>
+      <ul>
+        <li>Дифференцированы по видам работ (строительные, монтажные, ремонтные);</li>
+        <li>Утверждаются в НДЦС РК 8.04-09-2022;</li>
+        <li>Применяются в локальных сметах для учёта косвенных затрат.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. От чего рассчитываются накладные расходы?</p><label data-correct="true"><input type="radio" name="m2t5q1">От фонда оплаты труда или прямых затрат</label><label data-correct="false"><input type="radio" name="m2t5q1">От сметной прибыли</label><label data-correct="false"><input type="radio" name="m2t5q1">От стоимости материалов</label><p class="q-feedback" data-right="Верно — норматив НР применяется к базе (ФОТ или ПЗ)." data-wrong="Неверно. НР рассчитываются от ФОТ или ПЗ."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m2t5')">← Назад</button><button onclick="go(1,'m2t5')">М2.6. Нормативы сметной прибыли →</button></div>
+    </section>
+
+    <!-- M2T6 -->
+    <section class="chapter" data-title="М2.6. Нормативы сметной прибыли" id="m2t6">
+      <div class="chapter-head"><div class="stamp"><span>М2</span></div><div><span class="chapter-eyebrow">Модуль 2 · Тема 6</span><h2>Нормативы сметной прибыли (плановых накоплений)</h2></div></div>
+      <p class="chapter-abstract">Сметная прибыль — это нормативная прибыль подрядчика, закладываемая в смету.</p>
+      <ul>
+        <li>Устанавливается в процентах от (ПЗ + НР);</li>
+        <li>Дифференцирована по видам работ;</li>
+        <li>Включает расходы на развитие производства, материальное стимулирование, налоги.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. От какой базы исчисляется сметная прибыль?</p><label data-correct="true"><input type="radio" name="m2t6q1">От суммы прямых затрат и накладных расходов</label><label data-correct="false"><input type="radio" name="m2t6q1">Только от прямых затрат</label><label data-correct="false"><input type="radio" name="m2t6q1">От стоимости материалов</label><p class="q-feedback" data-right="Верно — прибыль исчисляется от (ПЗ + НР)." data-wrong="Неверно. Прибыль рассчитывается от (ПЗ + НР)."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m2t6')">← Назад</button><button onclick="go(1,'m2t6')">М2.7. Зимнее удорожание →</button></div>
+    </section>
+
+    <!-- M2T7 -->
+    <section class="chapter" data-title="М2.7. Зимнее удорожание" id="m2t7">
+      <div class="chapter-head"><div class="stamp"><span>М2</span></div><div><span class="chapter-eyebrow">Модуль 2 · Тема 7</span><h2>Учёт зимнего удорожания работ</h2></div></div>
+      <p class="chapter-abstract">Выполнение работ в зимний период требует дополнительных затрат, которые учитываются коэффициентом.</p>
+      <ul>
+        <li>Коэффициент зависит от температурной зоны и вида работ;</li>
+        <li>Применяется в сводном сметном расчёте как лимитированные затраты;</li>
+        <li>Нормативы утверждены в НДЦС РК.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. На каком уровне сметной документации учитывается зимнее удорожание?</p><label data-correct="true"><input type="radio" name="m2t7q1">На уровне сводного сметного расчёта</label><label data-correct="false"><input type="radio" name="m2t7q1">В локальной смете</label><label data-correct="false"><input type="radio" name="m2t7q1">В акте выполненных работ</label><p class="q-feedback" data-right="Верно — зимнее удорожание включается в ССРСС." data-wrong="Неверно. Зимнее удорожание учитывается в сводном расчёте."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m2t7')">← Назад</button><button onclick="go(1,'m2t7')">М2.8. Временные здания и сооружения →</button></div>
+    </section>
+
+    <!-- M2T8 -->
+    <section class="chapter" data-title="М2.8. Временные здания" id="m2t8">
+      <div class="chapter-head"><div class="stamp"><span>М2</span></div><div><span class="chapter-eyebrow">Модуль 2 · Тема 8</span><h2>Затраты на временные здания и сооружения</h2></div></div>
+      <p class="chapter-abstract">Временные здания и сооружения необходимы для обслуживания стройки и включаются в смету как лимитированные затраты.</p>
+      <ul>
+        <li>Нормируются в процентах от итога глав 1–7;</li>
+        <li>Включают бытовки, складские помещения, временные дороги;</li>
+        <li>Дифференцированы по видам строительства.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Затраты на временные здания учитываются:</p><label data-correct="true"><input type="radio" name="m2t8q1">В сводном сметном расчёте как лимитированные затраты</label><label data-correct="false"><input type="radio" name="m2t8q1">В локальной смете</label><label data-correct="false"><input type="radio" name="m2t8q1">В акте выполненных работ</label><p class="q-feedback" data-right="Верно — это лимитированные затраты ССРСС." data-wrong="Неверно. Это лимитированные затраты на уровне ССРСС."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m2t8')">← Назад</button><button onclick="go(1,'m2t8')">М2.9. Резерв на непредвиденные затраты →</button></div>
+    </section>
+
+    <!-- M2T9 -->
+    <section class="chapter" data-title="М2.9. Резерв на непредвиденные затраты" id="m2t9">
+      <div class="chapter-head"><div class="stamp"><span>М2</span></div><div><span class="chapter-eyebrow">Модуль 2 · Тема 9</span><h2>Резерв на непредвиденные работы и затраты</h2></div></div>
+      <p class="chapter-abstract">Резерв — это финансовая подушка для покрытия дополнительных расходов, возникающих в ходе строительства.</p>
+      <ul>
+        <li>Нормируется в процентах от итога глав 1–12;</li>
+        <li>Зависит от сложности объекта и источника финансирования;</li>
+        <li>Применяется в сводном сметном расчёте.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Резерв на непредвиденные затраты начисляется:</p><label data-correct="true"><input type="radio" name="m2t9q1">На итог глав 1–12 сводного расчёта</label><label data-correct="false"><input type="radio" name="m2t9q1">На прямые затраты</label><label data-correct="false"><input type="radio" name="m2t9q1">На стоимость материалов</label><p class="q-feedback" data-right="Верно — резерв начисляется на итог глав." data-wrong="Неверно. Резерв начисляется на итог глав 1–12."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m2t9')">← Назад</button><button onclick="go(1,'m2t9')">М2.10. Прочие лимитированные затраты →</button></div>
+    </section>
+
+    <!-- M2T10 -->
+    <section class="chapter" data-title="М2.10. Прочие лимитированные затраты" id="m2t10">
+      <div class="chapter-head"><div class="stamp"><span>М2</span></div><div><span class="chapter-eyebrow">Модуль 2 · Тема 10</span><h2>Прочие лимитированные затраты</h2></div></div>
+      <p class="chapter-abstract">Кроме зимнего удорожания, временных зданий и резерва, в смете могут быть и другие лимитированные затраты.</p>
+      <ul>
+        <li>Страхование строительных рисков;</li>
+        <li>Затраты на охрану труда и технику безопасности;</li>
+        <li>Компенсации за снос зданий, пересадку зелёных насаждений;</li>
+        <li>Другие специфические расходы, предусмотренные проектом.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Прочие лимитированные затраты включаются в:</p><label data-correct="true"><input type="radio" name="m2t10q1">Сводный сметный расчёт</label><label data-correct="false"><input type="radio" name="m2t10q1">Локальную смету</label><label data-correct="false"><input type="radio" name="m2t10q1">Объектную смету</label><p class="q-feedback" data-right="Верно — все лимитированные затраты включаются в ССРСС." data-wrong="Неверно. Они включаются в ССРСС."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m2t10')">← Назад</button><button onclick="go(1,'m2t10')">Модуль 3. Технология сметных расчётов →</button></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ============ МОДУЛЬ 3. ТЕХНОЛОГИЯ СМЕТНЫХ РАСЧЁТОВ ========= -->
+    <!-- ============================================================ -->
+
+    <!-- M3T1 -->
+    <section class="chapter" data-title="М3.1. Составление ведомости объёмов работ" id="m3t1">
+      <div class="chapter-head"><div class="stamp"><span>М3</span></div><div><span class="chapter-eyebrow">Модуль 3 · Тема 1</span><h2>Составление ведомости объёмов работ</h2></div></div>
+      <p class="chapter-abstract">Ведомость объёмов работ — это основа для расчёта локальной сметы.</p>
+      <ul>
+        <li>Составляется по рабочим чертежам;</li>
+        <li>Группирует работы по конструктивным элементам и видам;</li>
+        <li>Содержит геометрические параметры и формулы расчёта объёмов;</li>
+        <li>Является исходным документом для сметчика.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. На основе чего составляется ведомость объёмов работ?</p><label data-correct="true"><input type="radio" name="m3t1q1">На основе рабочих чертежей и спецификаций</label><label data-correct="false"><input type="radio" name="m3t1q1">На основе календарного плана</label><label data-correct="false"><input type="radio" name="m3t1q1">На основе сметных норм</label><p class="q-feedback" data-right="Верно — ведомость объёмов работ составляется по чертежам." data-wrong="Неверно. Исходные данные — рабочие чертежи."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m3t1')">← Назад</button><button onclick="go(1,'m3t1')">М3.2. Определение объёмов по чертежам →</button></div>
+    </section>
+
+    <!-- M3T2 -->
+    <section class="chapter" data-title="М3.2. Определение объёмов по чертежам" id="m3t2">
+      <div class="chapter-head"><div class="stamp"><span>М3</span></div><div><span class="chapter-eyebrow">Модуль 3 · Тема 2</span><h2>Правила подсчёта объёмов работ по чертежам</h2></div></div>
+      <p class="chapter-abstract">Объёмы работ определяются по правилам, установленным в нормативных документах.</p>
+      <ul>
+        <li>Для земляных работ — по проектному профилю;</li>
+        <li>Для бетонных работ — по размерам конструкций;</li>
+        <li>Для отделочных работ — по площадям поверхностей;</li>
+        <li>Учитываются допуски и правила округления.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Как определяется объём бетонных работ?</p><label data-correct="true"><input type="radio" name="m3t2q1">По проектным размерам конструкций</label><label data-correct="false"><input type="radio" name="m3t2q1">По расходу материалов</label><label data-correct="false"><input type="radio" name="m3t2q1">По площади застройки</label><p class="q-feedback" data-right="Верно — объём бетона определяется по размерам конструкций." data-wrong="Неверно. Объём бетона — по проектным размерам."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m3t2')">← Назад</button><button onclick="go(1,'m3t2')">М3.3. Выбор расценок из сборников →</button></div>
+    </section>
+
+    <!-- M3T3 -->
+    <section class="chapter" data-title="М3.3. Выбор расценок" id="m3t3">
+      <div class="chapter-head"><div class="stamp"><span>М3</span></div><div><span class="chapter-eyebrow">Модуль 3 · Тема 3</span><h2>Выбор расценок из сборников ЕСЦ/ЭСН</h2></div></div>
+      <p class="chapter-abstract">Правильный выбор расценки — ключевой этап составления сметы.</p>
+      <ul>
+        <li>Расценка должна точно соответствовать виду работ и условиям производства;</li>
+        <li>Учитываются характеристики материалов и конструкций;</li>
+        <li>При необходимости применяются поправочные коэффициенты.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Что важно при выборе расценки?</p><label data-correct="true"><input type="radio" name="m3t3q1">Соответствие вида работ и условий</label><label data-correct="false"><input type="radio" name="m3t3q1">Только стоимость</label><label data-correct="false"><input type="radio" name="m3t3q1">Только шифр</label><p class="q-feedback" data-right="Верно — расценка должна соответствовать работам." data-wrong="Неверно. Главное — соответствие работ."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m3t3')">← Назад</button><button onclick="go(1,'m3t3')">М3.4. Применение поправочных коэффициентов →</button></div>
+    </section>
+
+    <!-- M3T4 -->
+    <section class="chapter" data-title="М3.4. Поправочные коэффициенты" id="m3t4">
+      <div class="chapter-head"><div class="stamp"><span>М3</span></div><div><span class="chapter-eyebrow">Модуль 3 · Тема 4</span><h2>Применение поправочных коэффициентов к расценкам</h2></div></div>
+      <p class="chapter-abstract">Коэффициенты учитывают особенности производства работ, отклоняющиеся от нормативных условий.</p>
+      <ul>
+        <li>Стеснённые условия (работа в стеснённых условиях застройки);</li>
+        <li>Высотность (работы на высоте);</li>
+        <li>Зимнее время (дополнительные затраты);</li>
+        <li>Усложняющие факторы (вредные условия, ночные работы).</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Для чего применяются поправочные коэффициенты?</p><label data-correct="true"><input type="radio" name="m3t4q1">Для учёта особых условий производства работ</label><label data-correct="false"><input type="radio" name="m3t4q1">Для увеличения прибыли</label><label data-correct="false"><input type="radio" name="m3t4q1">Для снижения стоимости</label><p class="q-feedback" data-right="Верно — коэффициенты корректируют стоимость в зависимости от условий." data-wrong="Неверно. Коэффициенты корректируют стоимость из-за условий."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m3t4')">← Назад</button><button onclick="go(1,'m3t4')">М3.5. Локальная смета: пошаговый расчёт →</button></div>
+    </section>
+
+    <!-- M3T5 -->
+    <section class="chapter" data-title="М3.5. Локальная смета: пошагово" id="m3t5">
+      <div class="chapter-head"><div class="stamp"><span>М3</span></div><div><span class="chapter-eyebrow">Модуль 3 · Тема 5</span><h2>Локальная смета: пошаговый алгоритм расчёта</h2></div></div>
+      <p class="chapter-abstract">Алгоритм составления локальной сметы включает последовательные этапы.</p>
+      <ol>
+        <li>Подготовка ведомости объёмов работ;</li>
+        <li>Выбор расценок из сборников;</li>
+        <li>Расчёт прямых затрат (ПЗ) по каждой позиции;</li>
+        <li>Применение поправочных коэффициентов;</li>
+        <li>Расчёт накладных расходов (НР) от базы;</li>
+        <li>Расчёт сметной прибыли (СП) от базы;</li>
+        <li>Суммирование итогов по разделам и смете в целом.</li>
+      </ol>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. С чего начинается расчёт локальной сметы?</p><label data-correct="true"><input type="radio" name="m3t5q1">С составления ведомости объёмов работ</label><label data-correct="false"><input type="radio" name="m3t5q1">С выбора расценок</label><label data-correct="false"><input type="radio" name="m3t5q1">С расчёта накладных расходов</label><p class="q-feedback" data-right="Верно — сначала составляют ведомость объёмов." data-wrong="Неверно. Первый шаг — ведомость объёмов работ."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m3t5')">← Назад</button><button onclick="go(1,'m3t5')">М3.6. Расчёт прямых затрат →</button></div>
+    </section>
+
+    <!-- M3T6 -->
+    <section class="chapter" data-title="М3.6. Расчёт прямых затрат" id="m3t6">
+      <div class="chapter-head"><div class="stamp"><span>М3</span></div><div><span class="chapter-eyebrow">Модуль 3 · Тема 6</span><h2>Расчёт прямых затрат в локальной смете</h2></div></div>
+      <p class="chapter-abstract">Прямые затраты — это сумма затрат на материалы, машины и труд по всем позициям сметы.</p>
+      <ul>
+        <li>ПЗ = Σ (Объём × Расценка);</li>
+        <li>Расценка включает все три составляющих;</li>
+        <li>Итоговые ПЗ суммируются по разделам и в целом по смете.</li>
+      </ul>
+      <div class="worked-example"><span class="we-label">Пример</span><p>Объём кладки 100 м³, расценка за 1 м³ = 15 000 тенге. ПЗ = 100 × 15 000 = 1 500 000 тенге.</p></div>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Как рассчитываются прямые затраты?</p><label data-correct="true"><input type="radio" name="m3t6q1">Объём × Расценка</label><label data-correct="false"><input type="radio" name="m3t6q1">Объём × Норматив НР</label><label data-correct="false"><input type="radio" name="m3t6q1">Стоимость материалов × 2</label><p class="q-feedback" data-right="Верно — ПЗ = объём × расценка." data-wrong="Неверно. ПЗ = объём × расценка."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m3t6')">← Назад</button><button onclick="go(1,'m3t6')">М3.7. Расчёт НР и СП →</button></div>
+    </section>
+
+    <!-- M3T7 -->
+    <section class="chapter" data-title="М3.7. Расчёт НР и СП" id="m3t7">
+      <div class="chapter-head"><div class="stamp"><span>М3</span></div><div><span class="chapter-eyebrow">Модуль 3 · Тема 7</span><h2>Расчёт накладных расходов и сметной прибыли</h2></div></div>
+      <p class="chapter-abstract">НР и СП определяются по нормативам в процентах от базы.</p>
+      <ul>
+        <li>НР = База × %НР;</li>
+        <li>СП = (База) × %СП;</li>
+        <li>База для НР — обычно ФОТ или ПЗ, для СП — ПЗ+НР;</li>
+        <li>Проценты дифференцированы по видам работ.</li>
+      </ul>
+      <div class="worked-example"><span class="we-label">Пример</span><p>ПЗ = 1 500 000, %НР = 18% от ПЗ → НР = 270 000. База для СП = 1 500 000 + 270 000 = 1 770 000. %СП = 10% → СП = 177 000.</p></div>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. От какой базы считается сметная прибыль?</p><label data-correct="true"><input type="radio" name="m3t7q1">От суммы прямых затрат и накладных расходов</label><label data-correct="false"><input type="radio" name="m3t7q1">Только от прямых затрат</label><label data-correct="false"><input type="radio" name="m3t7q1">От стоимости материалов</label><p class="q-feedback" data-right="Верно — СП исчисляется от (ПЗ+НР)." data-wrong="Неверно. СП = %СП × (ПЗ+НР)."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m3t7')">← Назад</button><button onclick="go(1,'m3t7')">М3.8. Объектная смета →</button></div>
+    </section>
+
+    <!-- M3T8 -->
+    <section class="chapter" data-title="М3.8. Объектная смета" id="m3t8">
+      <div class="chapter-head"><div class="stamp"><span>М3</span></div><div><span class="chapter-eyebrow">Модуль 3 · Тема 8</span><h2>Объектная смета: объединение локальных смет</h2></div></div>
+      <p class="chapter-abstract">Объектная смета объединяет все локальные сметы, относящиеся к одному объекту.</p>
+      <ul>
+        <li>Суммируются итоги локальных смет по объекту;</li>
+        <li>Могут добавляться затраты на временные здания (если не учтены в локальных);</li>
+        <li>Формируется общая стоимость объекта.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Что включает объектная смета?</p><label data-correct="true"><input type="radio" name="m3t8q1">Сумму всех локальных смет по объекту</label><label data-correct="false"><input type="radio" name="m3t8q1">Только одну локальную смету</label><label data-correct="false"><input type="radio" name="m3t8q1">Смету на весь стройку</label><p class="q-feedback" data-right="Верно — объектная смета — сумма локальных смет." data-wrong="Неверно. Объектная смета — это сумма локальных смет."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m3t8')">← Назад</button><button onclick="go(1,'m3t8')">М3.9. Сводный сметный расчёт →</button></div>
+    </section>
+
+    <!-- M3T9 -->
+    <section class="chapter" data-title="М3.9. Сводный сметный расчёт" id="m3t9">
+      <div class="chapter-head"><div class="stamp"><span>М3</span></div><div><span class="chapter-eyebrow">Модуль 3 · Тема 9</span><h2>Сводный сметный расчёт: пошаговое формирование</h2></div></div>
+      <p class="chapter-abstract">ССРСС — итоговый документ, проходящий экспертизу.</p>
+      <ol>
+        <li>Группировка затрат по главам;</li>
+        <li>Суммирование объектных смет и дополнительных затрат;</li>
+        <li>Начисление лимитированных затрат (зимнее удорожание, временные здания);</li>
+        <li>Начисление резерва на непредвиденные затраты;</li>
+        <li>Начисление НДС;</li>
+        <li>Получение итоговой стоимости строительства.</li>
+      </ol>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Какой документ является итоговым и проходит экспертизу?</p><label data-correct="true"><input type="radio" name="m3t9q1">Сводный сметный расчёт</label><label data-correct="false"><input type="radio" name="m3t9q1">Локальная смета</label><label data-correct="false"><input type="radio" name="m3t9q1">Объектная смета</label><p class="q-feedback" data-right="Верно — экспертизу проходит ССРСС." data-wrong="Неверно. Экспертизу проходит ССРСС."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m3t9')">← Назад</button><button onclick="go(1,'m3t9')">М3.10. Сводка затрат →</button></div>
+    </section>
+
+    <!-- M3T10 -->
+    <section class="chapter" data-title="М3.10. Сводка затрат" id="m3t10">
+      <div class="chapter-head"><div class="stamp"><span>М3</span></div><div><span class="chapter-eyebrow">Модуль 3 · Тема 10</span><h2>Сводка затрат и её отличие от ССРСС</h2></div></div>
+      <p class="chapter-abstract">Сводка затрат — это несколько ССРСС, если стройка имеет несколько пусковых комплексов или источников финансирования.</p>
+      <ul>
+        <li>Объединяет несколько сводных сметных расчётов;</li>
+        <li>Применяется для крупных проектов с поэтапным вводом;</li>
+        <li>Позволяет учитывать разные источники финансирования.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Для чего используется сводка затрат?</p><label data-correct="true"><input type="radio" name="m3t10q1">Для объединения нескольких ССРСС</label><label data-correct="false"><input type="radio" name="m3t10q1">Для замены локальной сметы</label><label data-correct="false"><input type="radio" name="m3t10q1">Для расчёта НДС</label><p class="q-feedback" data-right="Верно — сводка объединяет несколько ССРСС." data-wrong="Неверно. Сводка — это объединение нескольких ССРСС."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m3t10')">← Назад</button><button onclick="go(1,'m3t10')">Модуль 4. Управление стоимостью и контроль →</button></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ============ МОДУЛЬ 4. УПРАВЛЕНИЕ СТОИМОСТЬЮ ============== -->
+    <!-- ============================================================ -->
+
+    <!-- M4T1 -->
+    <section class="chapter" data-title="М4.1. Управление стоимостью проекта" id="m4t1">
+      <div class="chapter-head"><div class="stamp"><span>М4</span></div><div><span class="chapter-eyebrow">Модуль 4 · Тема 1</span><h2>Основы управления стоимостью инвестиционно-строительного проекта</h2></div></div>
+      <p class="chapter-abstract">Управление стоимостью (Cost Management) — это процессы, обеспечивающие выполнение проекта в рамках утверждённого бюджета.</p>
+      <ul>
+        <li>Планирование стоимости — разработка бюджета;</li>
+        <li>Оценка стоимости — сметные расчёты на всех стадиях;</li>
+        <li>Контроль стоимости — мониторинг фактических затрат и прогнозирование;</li>
+        <li>Корректировка — управление изменениями, влияющими на стоимость.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Что включает управление стоимостью проекта?</p><label data-correct="true"><input type="radio" name="m4t1q1">Планирование, оценку, контроль и корректировку стоимости</label><label data-correct="false"><input type="radio" name="m4t1q1">Только составление сметы</label><label data-correct="false"><input type="radio" name="m4t1q1">Только контроль расходов</label><p class="q-feedback" data-right="Верно — это полный цикл управления стоимостью." data-wrong="Неверно. Управление стоимостью включает все этапы."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m4t1')">← Назад</button><button onclick="go(1,'m4t1')">М4.2. Бюджетирование →</button></div>
+    </section>
+
+    <!-- M4T2 -->
+    <section class="chapter" data-title="М4.2. Бюджетирование" id="m4t2">
+      <div class="chapter-head"><div class="stamp"><span>М4</span></div><div><span class="chapter-eyebrow">Модуль 4 · Тема 2</span><h2>Бюджетирование строительства на стадии планирования</h2></div></div>
+      <p class="chapter-abstract">Бюджет — это финансовый план проекта, выраженный в денежных единицах.</p>
+      <ul>
+        <li>Разрабатывается на основе сметной документации;</li>
+        <li>Включает все виды затрат (прямые, накладные, резервы);</li>
+        <li>Утверждается заказчиком и служит лимитом для финансирования;</li>
+        <li>Может быть детализирован по периодам и статьям.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. На основе чего разрабатывается бюджет строительства?</p><label data-correct="true"><input type="radio" name="m4t2q1">На основе сметной документации</label><label data-correct="false"><input type="radio" name="m4t2q1">На основе рыночных цен</label><label data-correct="false"><input type="radio" name="m4t2q1">На основе желания заказчика</label><p class="q-feedback" data-right="Верно — бюджет базируется на смете." data-wrong="Неверно. Бюджет разрабатывается на основе сметы."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m4t2')">← Назад</button><button onclick="go(1,'m4t2')">М4.3. Мониторинг стоимости →</button></div>
+    </section>
+
+    <!-- M4T3 -->
+    <section class="chapter" data-title="М4.3. Мониторинг стоимости" id="m4t3">
+      <div class="chapter-head"><div class="stamp"><span>М4</span></div><div><span class="chapter-eyebrow">Модуль 4 · Тема 3</span><h2>Мониторинг и контроль сметной стоимости в ходе строительства</h2></div></div>
+      <p class="chapter-abstract">Контроль стоимости осуществляется путём сравнения плановых и фактических затрат.</p>
+      <ul>
+        <li>Ежемесячный анализ актов выполненных работ;</li>
+        <li>Сопоставление сметных и фактических объёмов;</li>
+        <li>Оценка отклонений и прогнозирование итоговой стоимости;</li>
+        <li>Корректировка бюджета при необходимости.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Что используется для контроля стоимости в ходе строительства?</p><label data-correct="true"><input type="radio" name="m4t3q1">Акты выполненных работ</label><label data-correct="false"><input type="radio" name="m4t3q1">Проектная документация</label><label data-correct="false"><input type="radio" name="m4t3q1">График производства работ</label><p class="q-feedback" data-right="Верно — акты фиксируют фактические объёмы." data-wrong="Неверно. Для контроля используются акты выполненных работ."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m4t3')">← Назад</button><button onclick="go(1,'m4t3')">М4.4. Отклонения и их анализ →</button></div>
+    </section>
+
+    <!-- M4T4 -->
+    <section class="chapter" data-title="М4.4. Анализ отклонений" id="m4t4">
+      <div class="chapter-head"><div class="stamp"><span>М4</span></div><div><span class="chapter-eyebrow">Модуль 4 · Тема 4</span><h2>Анализ отклонений фактической стоимости от сметной</h2></div></div>
+      <p class="chapter-abstract">Отклонения бывают как положительные (экономия), так и отрицательные (перерасход).</p>
+      <ul>
+        <li>Анализируются причины отклонений (изменение объёмов, цен, условий);</li>
+        <li>Вырабатываются корректирующие меры;</li>
+        <li>Результаты анализа оформляются актами и отчётами.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Какие отклонения считаются отрицательными?</p><label data-correct="true"><input type="radio" name="m4t4q1">Перерасход по сравнению со сметой</label><label data-correct="false"><input type="radio" name="m4t4q1">Экономия по сравнению со сметой</label><label data-correct="false"><input type="radio" name="m4t4q1">Точное соответствие</label><p class="q-feedback" data-right="Верно — перерасход — это отрицательное отклонение." data-wrong="Неверно. Отрицательное отклонение — это перерасход."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m4t4')">← Назад</button><button onclick="go(1,'m4t4')">М4.5. Управление изменениями →</button></div>
+    </section>
+
+    <!-- M4T5 -->
+    <section class="chapter" data-title="М4.5. Управление изменениями" id="m4t5">
+      <div class="chapter-head"><div class="stamp"><span>М4</span></div><div><span class="chapter-eyebrow">Модуль 4 · Тема 5</span><h2>Управление изменениями и их влияние на стоимость</h2></div></div>
+      <p class="chapter-abstract">Изменения в проекте неизбежны, но каждое изменение должно быть оценено и оформлено.</p>
+      <ul>
+        <li>Запросы на изменения (Change Requests);</li>
+        <li>Оценка влияния на стоимость и сроки;</li>
+        <li>Утверждение изменений заказчиком;</li>
+        <li>Корректировка сметной документации.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Что должно предшествовать внесению изменений в проект?</p><label data-correct="true"><input type="radio" name="m4t5q1">Оценка влияния на стоимость и утверждение заказчиком</label><label data-correct="false"><input type="radio" name="m4t5q1">Устное согласие подрядчика</label><label data-correct="false"><input type="radio" name="m4t5q1">Свободное решение сметчика</label><p class="q-feedback" data-right="Верно — изменения должны быть оценены и утверждены." data-wrong="Неверно. Изменения требуют оценки и утверждения."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m4t5')">← Назад</button><button onclick="go(1,'m4t5')">М4.6. Договорные цены →</button></div>
+    </section>
+
+    <!-- M4T6 -->
+    <section class="chapter" data-title="М4.6. Договорные цены" id="m4t6">
+      <div class="chapter-head"><div class="stamp"><span>М4</span></div><div><span class="chapter-eyebrow">Модуль 4 · Тема 6</span><h2>Виды договорных цен и их применение</h2></div></div>
+      <p class="chapter-abstract">Договорная цена может быть твёрдой (фиксированной) или скользящей (подлежащей корректировке).</p>
+      <ul>
+        <li><span class="term">Твёрдая цена</span> — не изменяется в течение всего срока договора;</li>
+        <li><span class="term">Скользящая цена</span> — корректируется при изменении цен на ресурсы;</li>
+        <li>Выбор вида цены влияет на риски заказчика и подрядчика.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Какая договорная цена не изменяется в течение срока договора?</p><label data-correct="true"><input type="radio" name="m4t6q1">Твёрдая цена</label><label data-correct="false"><input type="radio" name="m4t6q1">Скользящая цена</label><label data-correct="false"><input type="radio" name="m4t6q1">Индексируемая цена</label><p class="q-feedback" data-right="Верно — твёрдая цена фиксируется на весь срок." data-wrong="Неверно. Твёрдая цена не изменяется."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m4t6')">← Назад</button><button onclick="go(1,'m4t6')">М4.7. Антимонопольное регулирование →</button></div>
+    </section>
+
+    <!-- M4T7 -->
+    <section class="chapter" data-title="М4.7. Антимонопольное регулирование" id="m4t7">
+      <div class="chapter-head"><div class="stamp"><span>М4</span></div><div><span class="chapter-eyebrow">Модуль 4 · Тема 7</span><h2>Антимонопольное регулирование в строительных закупках</h2></div></div>
+      <p class="chapter-abstract">Закупки строительных работ регулируются антимонопольным законодательством для предотвращения сговора.</p>
+      <ul>
+        <li>Конкурсные процедуры должны быть прозрачными;</li>
+        <li>Запрещены сговоры между участниками и с заказчиком;</li>
+        <li>Цены участников не должны отличаться в разы без обоснования.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Что запрещено при проведении закупок?</p><label data-correct="true"><input type="radio" name="m4t7q1">Сговор между участниками и заказчиком</label><label data-correct="false"><input type="radio" name="m4t7q1">Публикация объявлений</label><label data-correct="false"><input type="radio" name="m4t7q1">Конкуренция</label><p class="q-feedback" data-right="Верно — сговор запрещён антимонопольным законодательством." data-wrong="Неверно. Сговор запрещён."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m4t7')">← Назад</button><button onclick="go(1,'m4t7')">М4.8. Смета и технология строительства →</button></div>
+    </section>
+
+    <!-- M4T8 -->
+    <section class="chapter" data-title="М4.8. Смета и технология" id="m4t8">
+      <div class="chapter-head"><div class="stamp"><span>М4</span></div><div><span class="chapter-eyebrow">Модуль 4 · Тема 8</span><h2>Взаимосвязь сметы и технологии строительного производства</h2></div></div>
+      <p class="chapter-abstract">Сметные решения зависят от принятых технологий строительства.</p>
+      <ul>
+        <li>Разные технологии требуют разных ресурсов и норм;</li>
+        <li>Сметчик должен понимать технологические процессы;</li>
+        <li>Выбор технологии влияет на стоимость и сроки.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Почему сметчику важно понимать технологию строительства?</p><label data-correct="true"><input type="radio" name="m4t8q1">Чтобы правильно выбрать расценки и нормы</label><label data-correct="false"><input type="radio" name="m4t8q1">Чтобы нарисовать чертежи</label><label data-correct="false"><input type="radio" name="m4t8q1">Чтобы заменить проектное решение</label><p class="q-feedback" data-right="Верно — технология определяет состав работ и ресурсы." data-wrong="Неверно. Технология влияет на состав работ и выбор норм."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m4t8')">← Назад</button><button onclick="go(1,'m4t8')">М4.9. Информационные технологии в сметном деле →</button></div>
+    </section>
+
+    <!-- M4T9 -->
+    <section class="chapter" data-title="М4.9. ИТ в сметном деле" id="m4t9">
+      <div class="chapter-head"><div class="stamp"><span>М4</span></div><div><span class="chapter-eyebrow">Модуль 4 · Тема 9</span><h2>Информационные технологии в сметном деле: BIM и автоматизация</h2></div></div>
+      <p class="chapter-abstract">Современные технологии (BIM, облачные сервисы) меняют работу сметчика.</p>
+      <ul>
+        <li>BIM позволяет автоматически получать объёмы из модели;</li>
+        <li>Облачные сервисы обеспечивают доступ к актуальным нормативам;</li>
+        <li>Интеграция сметных программ с проектной документацией.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Что даёт BIM сметчику?</p><label data-correct="true"><input type="radio" name="m4t9q1">Автоматическое получение объёмов работ из модели</label><label data-correct="false"><input type="radio" name="m4t9q1">Уменьшение количества смет</label><label data-correct="false"><input type="radio" name="m4t9q1">Отказ от нормативных документов</label><p class="q-feedback" data-right="Верно — BIM позволяет автоматизировать подсчёт объёмов." data-wrong="Неверно. BIM даёт автоматический подсчёт объёмов."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m4t9')">← Назад</button><button onclick="go(1,'m4t9')">М4.10. Профессиональная этика сметчика →</button></div>
+    </section>
+
+    <!-- M4T10 -->
+    <section class="chapter" data-title="М4.10. Профессиональная этика" id="m4t10">
+      <div class="chapter-head"><div class="stamp"><span>М4</span></div><div><span class="chapter-eyebrow">Модуль 4 · Тема 10</span><h2>Профессиональная этика инженера-сметчика</h2></div></div>
+      <p class="chapter-abstract">Сметчик несёт ответственность за достоверность своих расчётов.</p>
+      <ul>
+        <li>Честность и объективность в расчётах;</li>
+        <li>Соблюдение нормативных требований;</li>
+        <li>Недопущение преднамеренного завышения или занижения стоимости;</li>
+        <li>Конфиденциальность информации о проекте.</li>
+      </ul>
+      <div class="quiz"><div class="quiz-title">Проверьте себя</div><div class="q"><p class="q-text">1. Что является нарушением профессиональной этики сметчика?</p><label data-correct="true"><input type="radio" name="m4t10q1">Преднамеренное завышение стоимости работ</label><label data-correct="false"><input type="radio" name="m4t10q1">Проверка нормативных документов</label><label data-correct="false"><input type="radio" name="m4t10q1">Обсуждение проекта с коллегами</label><p class="q-feedback" data-right="Верно — завышение стоимости — нарушение этики." data-wrong="Неверно. Завышение стоимости — нарушение."></p></div></div>
+      <div class="chapter-nav"><button class="ghost" onclick="go(-1,'m4t10')">← Назад</button><button onclick="go(1,'m4t10')">Глоссарий терминов →</button></div>
+    </section>
+
+    <!-- ============ GLOSSARY ============ -->
+    <section class="chapter" data-title="Глоссарий терминов" id="glossary">
+      <div class="chapter-head">
+        <div class="stamp"><span>Г</span></div>
+        <div>
+          <span class="chapter-eyebrow">Справочный раздел</span>
+          <h2>Глоссарий терминов сметчика</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Краткий словарь для быстрой сверки терминологии — без привязки к конкретной главе.</p>
+
+      <div class="gloss-item"><span class="gloss-term">Сметная стоимость строительства</span><div class="gloss-def">Сумма денежных средств, необходимых для осуществления строительства в соответствии с проектными решениями, определённая по действующим нормативным документам.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Прямые затраты (ПЗ)</span><div class="gloss-def">Стоимость материалов, эксплуатации машин и оплаты труда рабочих, непосредственно расходуемых на выполнение конкретной работы.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Накладные расходы (НР)</span><div class="gloss-def">Косвенные затраты подрядчика на организацию, управление и обслуживание строительного производства, нормируемые в процентах от расчётной базы.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Сметная прибыль (плановые накопления)</span><div class="gloss-def">Нормативная прибыль подрядной организации, закладываемая в сметную стоимость для обеспечения её хозяйственной деятельности.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Лимитированные затраты</span><div class="gloss-def">Затраты, нормируемые в процентах от итога предыдущих глав сводного расчёта: зимнее удорожание, временные здания, резерв на непредвиденные затраты и др.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Резерв на непредвиденные работы и затраты</span><div class="gloss-def">Часть сметной стоимости, закладываемая на случай уточнения проектных решений в процессе строительства.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Ресурсный метод</span><div class="gloss-def">Метод определения сметной стоимости, основанный на прямом расчёте расхода ресурсов (материалов, машин, труда) на единицу работы и их оценке в текущих ценах.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Индекс стоимости для строительства</span><div class="gloss-def">Коэффициент пересчёта стоимости из базового уровня цен в текущий уровень.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Укрупнённые показатели стоимости (УПС)</span><div class="gloss-def">Усреднённая стоимость единицы измерения объекта-аналога, применяемая для предварительной оценки на предпроектной стадии.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Единичная сметная цена (ЕСЦ)</span><div class="gloss-def">Готовая, рассчитанная по элементным нормам расценка на единицу работы в текущем уровне цен, применяемая с 2023 года для большинства строительно-монтажных работ.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Элементные сметные нормы (ЭСН)</span><div class="gloss-def">Нормы расхода материалов, машино-часов и человеко-часов труда на единицу работы, используемые при расчёте по ресурсному методу.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Республиканская сметно-нормативная база (РСНБ)</span><div class="gloss-def">Совокупность всех методических документов и сборников цен, используемых для составления сметной документации в РК.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Локальная смета (расчёт)</span><div class="gloss-def">Сметный документ на отдельный вид работ или конструктивный элемент в пределах одного объекта.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Объектная смета (расчёт)</span><div class="gloss-def">Сметный документ на объект строительства в целом, объединяющий относящиеся к нему локальные сметы.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Сводный сметный расчёт стоимости строительства (ССРСС)</span><div class="gloss-def">Итоговый документ, объединяющий стоимость всех объектов и затрат по стройке в целом; проходит государственную экспертизу.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Сводка затрат</span><div class="gloss-def">Документ, объединяющий несколько сводных сметных расчётов при наличии нескольких источников финансирования или пусковых комплексов.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Ведомость договорной цены (ВДЦ)</span><div class="gloss-def">Документ, фиксирующий согласованные сторонами договора подряда расценки на виды работ; преемница каталога единичных договорных расценок (КЕДР).</div></div>
+      <div class="gloss-item"><span class="gloss-term">Каталог единичных договорных расценок (КЕДР)</span><div class="gloss-def">Исторически применявшийся аналог ВДЦ для фиксации договорных расценок.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Акт выполненных работ</span><div class="gloss-def">Документ, фиксирующий фактически выполненный объём работ и его стоимость для расчётов между заказчиком и подрядчиком.</div></div>
+      <div class="gloss-item"><span class="gloss-term">НДЦС РК</span><div class="gloss-def">Нормативный документ по ценообразованию в строительстве — категория государственных нормативных документов, регулирующих методику и цены в строительстве РК.</div></div>
+      <div class="gloss-item"><span class="gloss-term">СН РК</span><div class="gloss-def">Строительные нормы Республики Казахстан — категория нормативных документов, регулирующих, в частности, состав и порядок разработки проектно-сметной документации.</div></div>
+      <div class="gloss-item"><span class="gloss-term">Комитет по делам строительства и ЖКХ МПС РК</span><div class="gloss-def">Государственный орган в составе Министерства промышленности и строительства РК, утверждающий нормативные документы по ценообразованию в строительстве.</div></div>
+      <div class="gloss-item"><span class="gloss-term">АО «КАЗНИИСА»</span><div class="gloss-def">Казахский научно-исследовательский и проектный институт строительства и архитектуры — организация, разрабатывающая методологию и сборники сметных цен.</div></div>
+      <div class="gloss-item"><span class="gloss-term">РГП «Госэкспертиза»</span><div class="gloss-def">Республиканское государственное предприятие, проводящее комплексную вневедомственную экспертизу проектов строительства, включая сметную часть.</div></div>
+      <div class="gloss-item"><span class="gloss-term">МРП</span><div class="gloss-def">Месячный расчётный показатель — устанавливаемая ежегодно величина, используемая, в числе прочего, при определении некоторых нормативов и лимитов в строительстве и государственных закупках.</div></div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'glossary')">← Назад</button>
+        <button onclick="go(1,'glossary')">Нормативные документы и литература →</button>
+      </div>
+    </section>
+
+    <!-- ============ LITERATURE ============ -->
+    <section class="chapter" data-title="Нормативные документы и литература" id="literature">
+      <div class="chapter-head">
+        <div class="stamp"><span>Л</span></div>
+        <div>
+          <span class="chapter-eyebrow">Справочный раздел</span>
+          <h2>Нормативные документы и литература</h2>
+        </div>
+      </div>
+      <p class="chapter-abstract">Этот перечень — отправная точка для самостоятельной работы с первоисточниками, а не замена им. Названия и номера приведены по состоянию на 2026 год; проверяйте действующую редакцию перед использованием.</p>
+
+      <h3>Законодательство</h3>
+      <ul>
+        <li>Закон Республики Казахстан от 16 июля 2001 года № 242-II «Об архитектурной, градостроительной и строительной деятельности в Республике Казахстан».</li>
+      </ul>
+
+      <h3>Ключевые нормативные документы по ценообразованию (НДЦС РК)</h3>
+      <ul>
+        <li><span class="doc">НДЦС РК 8.01-08-2022</span> «Порядок определения сметной стоимости строительства в Республике Казахстан» (с изменениями и дополнениями).</li>
+        <li><span class="doc">НДЦС РК 8.04-09-2022</span> «Сметные нормы дополнительных затрат. Затраты на организацию и управление строительством».</li>
+        <li><span class="doc">НДЦС РК 8.04-03</span> «Единичные сметные цены на строительно-монтажные работы» (сборники по типам объектов).</li>
+        <li><span class="doc">НДЦС РК 8.04-07-2023</span> «Индексы стоимости для строительства».</li>
+        <li><span class="doc">НДЦС РК 8.02-01-2023</span> «Укрупнённые показатели стоимости строительства зданий и сооружений. Нормативы предельной стоимости строительства».</li>
+        <li><span class="doc">НДЦС РК 8.01-05</span> «Методические рекомендации по расчёту сметных цен на строительные ресурсы и сметных цен на перевозки грузов для строительства».</li>
+      </ul>
+
+      <h3>Строительные нормы</h3>
+      <ul>
+        <li><span class="doc">СН РК 1.02-03</span> «Порядок разработки, согласования, утверждения и состав проектно-сметной документации на строительство».</li>
+      </ul>
+
+      <h3>Сборники сметных цен и элементных норм</h3>
+      <ul>
+        <li><span class="doc">ЭСН РК 8.04-01</span> Элементные сметные нормы на строительные работы.</li>
+        <li><span class="doc">ЭСН РК 8.04-02</span> Элементные сметные нормы на монтаж оборудования.</li>
+        <li><span class="doc">ЭСН РК 8.04-03</span> Элементные сметные нормы на пусконаладочные работы.</li>
+        <li><span class="doc">ЭСН РК 8.05-01</span> Элементные сметные нормы на ремонтно-строительные работы.</li>
+        <li><span class="doc">ССЦ РК 8.04-08</span> Сборники сметных цен в текущем уровне на строительные материалы, изделия и конструкции.</li>
+        <li><span class="doc">ССЦ РК 8.04-09</span> Сборник сметных цен в текущем уровне на инженерное оборудование объектов строительства.</li>
+        <li><span class="doc">СЦЭМ РК 8.04-11</span> Сборник сметных цен в текущем уровне на эксплуатацию строительных машин и механизмов.</li>
+        <li><span class="doc">СЦЗТ РК 8.01-13</span> Сборник сметных цен на затраты труда в строительстве.</li>
+        <li><span class="doc">СЦПГ РК 8.04-12</span> Сборник сметных цен в текущем уровне на перевозки грузов для строительства.</li>
+        <li><span class="doc">СЦП РК 8.03-01</span> Сборник цен на проектные работы для строительства.</li>
+        <li><span class="doc">СЦИ РК 8.03-04</span> Сборник цен на инженерные изыскания для строительства.</li>
+      </ul>
+
+      <h3>Организации</h3>
+      <ul>
+        <li>Комитет по делам строительства и жилищно-коммунального хозяйства Министерства промышленности и строительства Республики Казахстан — утверждение нормативных документов по ценообразованию.</li>
+        <li>АО «Казахский научно-исследовательский и проектный институт строительства и архитектуры» (КАЗНИИСА) — разработка методологии и сборников сметных цен.</li>
+        <li>РГП «Государственная вневедомственная экспертиза проектов» («Госэкспертиза») — комплексная экспертиза проектно-сметной документации.</li>
+      </ul>
+
+      <!-- === ССЫЛКА НА GITHUB === -->
+      <h3>Исходный код учебника</h3>
+      <p>Электронный учебник доступен в открытом репозитории на GitHub: <a href="https://github.com/ваш-репозиторий" target="_blank">https://github.com/ваш-репозиторий</a>. Вы можете скачать, использовать и вносить свои предложения по улучшению.</p>
+
+      <div class="note">
+        <span class="callout-label">Как работать с первоисточниками</span>
+        <p>Полные тексты нормативных документов размещаются на портале Комитета по делам строительства и ЖКХ, а также воспроизводятся в информационно-правовых системах «Әділет», «Параграф» и на специализированных сметных порталах (со справочным статусом, без юридической силы оригинала). При подготовке курсовых и выпускных работ ссылайтесь на документ по его полному названию и номеру редакции, а не только по краткому шифру.</p>
+      </div>
+
+      <div class="chapter-nav">
+        <button class="ghost" onclick="go(-1,'literature')">← Назад</button>
+        <button disabled>Конец учебника</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+const order = ["intro","ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11",
+  "m1t1","m1t2","m1t3","m1t4","m1t5","m1t6","m1t7","m1t8","m1t9","m1t10",
+  "m2t1","m2t2","m2t3","m2t4","m2t5","m2t6","m2t7","m2t8","m2t9","m2t10",
+  "m3t1","m3t2","m3t3","m3t4","m3t5","m3t6","m3t7","m3t8","m3t9","m3t10",
+  "m4t1","m4t2","m4t3","m4t4","m4t5","m4t6","m4t7","m4t8","m4t9","m4t10",
+  "glossary","literature"];
+const visited = new Set();
+
+function buildNav(){
+  const navList = document.getElementById('navList');
+  let lastWasDivider = false;
+  const modules = [
+    { id: 'm1t1', label: 'Модуль 1. История и теория' },
+    { id: 'm2t1', label: 'Модуль 2. Сборники цен и нормативы' },
+    { id: 'm3t1', label: 'Модуль 3. Технология сметных расчётов' },
+    { id: 'm4t1', label: 'Модуль 4. Управление стоимостью' }
+  ];
+  const moduleMap = {};
+  order.forEach(id => {
+    if (id.startsWith('m1t')) moduleMap[id] = 'Модуль 1';
+    else if (id.startsWith('m2t')) moduleMap[id] = 'Модуль 2';
+    else if (id.startsWith('m3t')) moduleMap[id] = 'Модуль 3';
+    else if (id.startsWith('m4t')) moduleMap[id] = 'Модуль 4';
+  });
+  let currentModule = null;
+  order.forEach((id, i) => {
+    if (id === 'glossary') {
+      const div = document.createElement('div');
+      div.className = 'nav-divider';
+      div.textContent = 'Справочные материалы';
+      navList.appendChild(div);
+    }
+    const sec = document.getElementById(id);
+    const title = sec.getAttribute('data-title');
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.className = 'nav-item';
+    btn.id = 'nav-'+id;
+    btn.onclick = ()=>showChapter(id);
+    const num = document.createElement('span');
+    num.className = 'nav-num';
+    if (id === 'intro') num.textContent = '•';
+    else if (id === 'glossary') num.textContent = 'Г';
+    else if (id === 'literature') num.textContent = 'Л';
+    else if (id.startsWith('m')) {
+      const parts = id.match(/m(\d)t(\d+)/);
+      if (parts) num.textContent = parts[1] + '.' + parts[2];
+    } else num.textContent = i;
+    const label = document.createElement('span');
+    if (id.startsWith('m')) {
+      const mod = moduleMap[id];
+      if (mod !== currentModule) {
+        currentModule = mod;
+        const div = document.createElement('div');
+        div.className = 'nav-divider';
+        div.textContent = mod;
+        navList.appendChild(div);
+      }
+      label.textContent = title.replace(/^М[0-9]+\./, '').trim();
+    } else {
+      label.textContent = title;
+    }
+    btn.appendChild(num);
+    btn.appendChild(label);
+    li.appendChild(btn);
+    navList.appendChild(li);
+  });
+}
+
+function showChapter(id){
+  order.forEach(o=>{
+    document.getElementById(o).classList.remove('active');
+    document.getElementById('nav-'+o).classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  visited.add(id);
+  document.getElementById('nav-'+id).classList.add('visited');
+  updateProgress();
+  document.querySelector('.main-wrap').scrollTo({top:0,behavior:'instant'});
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function updateProgress(){
+  document.getElementById('progressText').textContent = visited.size + ' / ' + order.length;
+  document.getElementById('progressFill').style.width = (visited.size/order.length*100) + '%';
+}
+
+function go(delta, currentId){
+  const idx = order.indexOf(currentId);
+  const next = order[idx+delta];
+  if(next) showChapter(next);
+}
+
+function initQuizzes(){
+  document.querySelectorAll('.quiz').forEach(quiz=>{
+    quiz.querySelectorAll('.q').forEach(q=>{
+      const labels = q.querySelectorAll('label');
+      labels.forEach(label=>{
+        const input = label.querySelector('input');
+        input.addEventListener('change', ()=>{
+          labels.forEach(l=>l.classList.remove('correct-pick','wrong-pick'));
+          const fb = q.querySelector('.q-feedback');
+          if(label.dataset.correct === "true"){
+            label.classList.add('correct-pick');
+            if(fb) fb.textContent = fb.dataset.right || 'Верно.';
+          } else {
+            label.classList.add('wrong-pick');
+            q.querySelectorAll('label').forEach(l2=>{
+              if(l2.dataset.correct==="true") l2.classList.add('correct-pick');
+            });
+            if(fb) fb.textContent = fb.dataset.wrong || 'Неверно. Правильный вариант отмечен зелёным.';
+          }
+        });
+      });
+    });
+  });
+}
+
+buildNav();
+showChapter('intro');
+initQuizzes();
+</script>
+
+</body>
+</html>
